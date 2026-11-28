@@ -253,10 +253,33 @@
   }).catch(function () {});
   addEventListener('hashchange', function () { var a = document.getElementById(location.hash.slice(1)); if (a && a.tagName === 'DETAILS') a.open = true; });
 
-  /* ---------- Mapa só no clique ---------- */
-  $('#mapa-btn').addEventListener('click', function () {
-    var q = encodeURIComponent(C.endereco + ', ' + C.bairro);
-    $('#mapa').innerHTML = '<iframe title="Mapa da loja João & Maria" src="https://www.google.com/maps?q=' + q + '&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+  /* ---------- Rota pelas coordenadas do config.js ---------- */
+  if (C.geo) $$('[data-rota]').forEach(function (a) { a.href = 'https://www.google.com/maps/dir/?api=1&destination=' + C.geo.lat + ',' + C.geo.lng; });
+
+  /* ---------- Mapa e fachada (Street View) só no clique ---------- */
+  var mapa = $('#mapa');
+  function srcMapa(tipo) {
+    var g = C.geo, s = C.streetView;
+    if (tipo === 'fachada' && s && g) {
+      return 'https://www.google.com/maps/embed?pb=!4v1764300000000!6m8!1m7!1s' + s.pano + '!2m2!1d' + g.lat + '!2d' + g.lng + '!3f' + s.direcao + '!4f' + s.inclinacao + '!5f0.78';
+    }
+    var q = g ? g.lat + ',' + g.lng : encodeURIComponent(C.endereco + ', ' + C.bairro);
+    return 'https://www.google.com/maps?q=' + q + '&z=17&output=embed';
+  }
+  if (!C.streetView) $$('[data-mapa="fachada"]', mapa).forEach(function (b) { b.remove(); });
+  mapa.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-mapa]'); if (!b) return;
+    var tipo = b.getAttribute('data-mapa'), fr = $('iframe', mapa);
+    if (!fr) {
+      fr = document.createElement('iframe');
+      fr.loading = 'lazy'; fr.referrerPolicy = 'no-referrer-when-downgrade'; fr.allowFullscreen = true;
+      mapa.insertBefore(fr, mapa.firstChild);
+    }
+    fr.title = tipo === 'fachada' ? 'Fachada da loja João & Maria no Street View' : 'Mapa da loja João & Maria';
+    fr.src = srcMapa(tipo);
+    mapa.classList.add('aberto');
+    $$('[data-mapa]', mapa).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    var outro = $('[data-mapa]:not([aria-pressed="true"])', mapa); if (outro) outro.focus();
   });
 
   /* ---------- Barra flutuante depois da primeira tela ---------- */

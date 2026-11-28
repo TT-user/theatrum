@@ -277,26 +277,41 @@ p { margin: 0 0 1em; }
 .mapa iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .mapa__pino { position: absolute; left: 50%; top: 40%; transform: translate(-50%, -100%); width: 54px; height: 54px; border-radius: 50% 50% 50% 0; rotate: -45deg; background: #C4402F; display: grid; place-items: center; box-shadow: 0 10px 20px rgba(0,0,0,.4); }
 .mapa__pino svg { rotate: 45deg; width: 24px; height: 24px; color: #fff; }
-.mapa__btn { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); }
-.mapa__btn:hover { transform: translateX(-50%) translateY(-1px); }
+.mapa__btns { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 10px; z-index: 2; }
+.mapa__btns .btn--escuro { background: rgba(28,25,23,.92); border-color: rgba(217,160,122,.5); }
+.mapa.aberto .mapa__btns { left: 12px; bottom: auto; top: 12px; transform: none; }
+.mapa.aberto .mapa__btns .btn { min-height: 44px; padding: 0 16px; font-size: 14.5px; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+.mapa.aberto .mapa__btns .btn[aria-pressed="true"] { display: none; }
+.mapa.aberto img, .mapa.aberto .mapa__pino { display: none; }
+@media (max-width: 420px) { .mapa__btns { width: calc(100% - 24px); bottom: 12px; } .mapa__btns .btn { flex: 1; padding: 0 12px; font-size: 15px; } .mapa.aberto .mapa__btns { width: auto; } }
 @media (max-width: 900px) { .chegar { grid-template-columns: minmax(0, 1fr); } .chegar__btns .btn { flex: 1 1 200px; } }
 
-/* Rodapé */
-.rodape { background: #141210; color: #CFC6BB; padding: 64px 0 120px; font-size: 15px; }
-.rodape__in { display: grid; grid-template-columns: 1.2fr 1.2fr 1fr .8fr; gap: 36px; }
-.rodape__marca { display: flex; flex-direction: column; align-items: flex-start; }
-.rodape__marca .logo__telhado { width: 46px; height: 20px; margin-bottom: 6px; }
-.rodape__marca .logo__nome { color: var(--linho); font-size: 26px; }
-.rodape__slogan { margin: 10px 0 0; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--cobre-claro); }
-.rodape__mao { margin: 8px 0 0; font: italic 500 26px/1 var(--titulo); color: var(--cobre-claro); }
-.rodape h3 { font: 500 12px/1 var(--corpo); letter-spacing: .2em; text-transform: uppercase; color: var(--cobre-claro); margin-bottom: 16px; }
-.rodape ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
-.rodape li a { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; min-height: 48px; overflow-wrap: anywhere; }
-.rodape li a:hover { color: var(--cobre-claro); }
-.rodape li svg { width: 18px; height: 18px; color: var(--cobre-claro); }
-.rodape__pe { margin-top: 44px; padding-top: 20px; border-top: 1px solid rgba(250,248,245,.08); font-size: 13px; color: #8F857B; }
-@media (max-width: 900px) { .rodape__in { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 640px) { .rodape__in { grid-template-columns: minmax(0, 1fr); } .rodape__links { display: none; } }
+/* Rodapé (no molde do rodapé da Aceno) */
+.rodape { background: #141210; color: #CFC6BB; padding: 72px 0 120px; font-size: 16px; border-top: 1px solid rgba(184,115,82,.35); }
+.rodape__grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 72px; }
+.rodape__marca { display: inline-flex; flex-direction: column; align-items: flex-start; text-decoration: none; color: var(--linho); }
+.rodape__marca .logo__telhado { width: 44px; height: 19px; color: var(--cobre); margin-bottom: 6px; }
+.rodape__marca .logo__nome { font-size: 25px; }
+.rodape__frase { margin: 18px 0 14px; color: #CFC6BB; }
+.rodape__frase em { font: italic 500 21px/1 var(--titulo); color: var(--cobre-claro); }
+.rodape__titulo { font: 500 12.5px/1 var(--corpo); letter-spacing: .2em; text-transform: uppercase; color: var(--cobre-claro); margin: 12px 0 16px; }
+.dados { list-style: none; padding: 0; margin: 0 0 22px; display: grid; }
+.dados li { display: flex; align-items: center; gap: 14px; min-height: 48px; }
+.dados svg { width: 20px; height: 20px; color: var(--cobre-claro); flex: none; }
+.dados a { color: var(--linho); text-decoration: underline; text-decoration-color: rgba(217,160,122,.55); text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 48px; overflow-wrap: anywhere; }
+.dados a:hover { color: var(--cobre-claro); }
+.avalie { display: inline-flex; align-items: center; gap: 16px; max-width: 380px; padding: 12px 22px 12px 12px; border: 1px solid rgba(250,248,245,.12); border-radius: 14px; background: rgba(250,248,245,.03); color: #E3DBD1; text-decoration: none; line-height: 1.4; transition: border-color .2s; }
+.avalie:hover { border-color: var(--cobre); }
+.avalie__qr { width: 86px; height: 86px; border-radius: 6px; flex: none; }
+.avalie strong { display: block; color: var(--cobre-claro); font-weight: 600; }
+.avalie__nota { margin: 10px 0 0; max-width: 380px; font-size: 13px; line-height: 1.5; }
+.rodape__zap { margin-top: 4px; }
+.rodape__base { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; margin-top: 52px; padding-top: 14px; border-top: 1px solid rgba(250,248,245,.08); font-size: 14px; color: #8F857B; }
+.rodape__base a { color: #CFC6BB; display: inline-flex; align-items: center; min-height: 48px; text-underline-offset: 4px; }
+.rodape__base a:hover { color: var(--cobre-claro); }
+.rodape__base .rodape__topo { margin-left: auto; color: var(--cobre-claro); font-weight: 500; }
+@media (max-width: 760px) { .rodape__grade { grid-template-columns: minmax(0, 1fr); gap: 36px; } }
+@media (max-width: 640px) { .rodape { padding-top: 56px; } .so-pc-flex { display: none !important; } .rodape__zap { width: 100%; } }
 
 /* Barra do celular e botões flutuantes */
 .flutua { position: fixed; z-index: 45; right: 20px; bottom: 20px; display: flex; gap: 10px; opacity: 0; transform: translateY(20px); pointer-events: none; transition: opacity .3s, transform .3s; }

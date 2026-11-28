@@ -1237,12 +1237,22 @@ Carregado em todas as páginas do site principal (as mesmas do UET). Desde
   sob medida (três toques que montam a pergunta "vocês fazem?"; `sobMedida` no `js/config.js`:
   `null` mostra com aviso amarelo, `true` tira o aviso, `false` tira seção, links, dúvida e o
   caminho da lista vazia), a loja (galeria e fatos),
-  dúvidas (`data/faq.json`) e como chegar (mapa só no clique sobre a foto do balcão). Cores do
+  dúvidas (`data/faq.json`) e como chegar. **Localização simulada** (pedido de 28/11/2026): o ponto é
+  um Street View que o Matheus mandou (-22.4129079, -42.965633; o Google chama o ponto de "110 R.
+  Padre Tintório", o cartão diz 226 e o texto segue o cartão), em `geo` e `streetView` no
+  `js/config.js`: rota, mapa e o botão "Ver a fachada" (Street View embutido, sem chave) saem daí,
+  e o schema leva o `geo`. Mapa e fachada só carregam no clique sobre a foto do balcão. Rodapé no
+  molde do da Aceno (`/negocios/demos/aceno/marketing/`): marca e frase, lista de dados com ícone
+  (endereço, horário, WhatsApp, Instagram, como chegar), cartão de QR "Avalie no Google" e, ao
+  lado, atendimento (e-mail, pagamento, entrega, CNPJ). O QR é provisório e abre o ponto no mapa,
+  com aviso amarelo: a loja não tem perfil no Google; quando tiver, gere de novo com o link de
+  avaliação (`interno/clientes/joaoemaria/qr/gerar.cjs`, que lê o `js/vendor/qrcode.min.js` por
+  `vm`, porque o repositório é `"type": "module"`). CSS e JS com `?v=` (mudou, sobe). Cores do
   cartão (carvão `#1C1917`, cobre `#B87352`; texto cobre sobre claro `#8A4F33`) e linho da parede;
   Cormorant Garamond e Jost servidas daqui. O Cormorant do Google não tem algarismo alinhado:
   número de telefone em título vai na Jost (`.num`). Instagram @atelierjoaoemaria_ lido do QR do
   cartão. O domínio impresso no cartão, `joaoemariaartes.com.br`, está registrado e mostra uma loja
-  virtual "fora de serviço". Sem perfil no Google ainda, então sem QR de avaliação. Mesmo padrão:
+  virtual "fora de serviço". Mesmo padrão:
   `.htaccess` e meta com noindex, faixa de prévia, sem UET, `js/protecao.js`, marca d'água com
   `utm_campaign=joaoemaria` (no celular só aparece junto da barra de baixo, para não cobrir os botões
   do hero), OG em `og-image-v1.jpg` (HTML em `interno/clientes/joaoemaria/og/`). Fontes e
