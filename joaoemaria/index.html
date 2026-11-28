@@ -24,7 +24,10 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <!-- CSS do Lenis: só vale depois que o script dele liga, então não trava a primeira pintura -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css" integrity="sha384-gvLq/iOMNnPchdosgVym5huSVkKipHCQaqSw2Eg0V52Mzmlf169ZOsXcNc2cNu8x" crossorigin="anonymous" media="print" onload="this.media='all'">
 
   <script type="application/ld+json">
   {
@@ -47,7 +50,18 @@
     "sameAs": ["https://www.instagram.com/atelierjoaoemaria_"]
   }
   </script>
-  <script>(function(){var q=new URLSearchParams(location.search);if(q.has('still'))document.documentElement.classList.add('still');document.documentElement.classList.add('js');})();</script>
+  <script>
+    (function () {
+      var h = document.documentElement, still = new URLSearchParams(location.search).has('still');
+      h.classList.add('js');
+      if (still) h.classList.add('still');
+      /* entradas escondidas até o GSAP assumir (js/movimento.js); sem ele, a classe sai no DOMContentLoaded */
+      if (!still && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        h.classList.add('anima');
+        document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { if (!window.gsap) h.classList.remove('anima'); }, 0); });
+      }
+    })();
+  </script>
   <script src="js/protecao.js?v=1" defer></script>
 </head>
 <body>
@@ -107,8 +121,8 @@
           <h1>Arte em madeira e ferro, <em>feita à mão.</em></h1>
           <p class="hero__lead">Estantes, aparadores, mesa posta e peças para a casa. Escolha aqui e mande a lista pronta no WhatsApp da loja.</p>
           <div class="hero__btns">
-            <a class="btn btn--cobre" href="#pecas">Ver as peças</a>
-            <a class="btn btn--linha" href="https://wa.me/5521989315580" data-zap="Olá! Vim pelo site da João & Maria e quero conhecer as peças."><svg aria-hidden="true"><use href="#i-zap"/></svg>Falar com a loja</a>
+            <a class="btn btn--cobre" href="#pecas" data-ima>Ver as peças</a>
+            <a class="btn btn--linha" href="https://wa.me/5521989315580" data-zap="Olá! Vim pelo site da João & Maria e quero conhecer as peças." data-ima><svg aria-hidden="true"><use href="#i-zap"/></svg>Falar com a loja</a>
           </div>
         </div>
         <figure class="hero__foto">
@@ -120,7 +134,10 @@
         </figure>
       </div>
       <div class="letreiro" aria-hidden="true">
-        <span>Estantes</span><i></i><span>Aparadores</span><i></i><span>Mesa posta</span><i></i><span>Vasos e castiçais</span><i></i><span>Presentes de Natal</span>
+        <div class="letreiro__trilho">
+          <div class="letreiro__item"><span>Estantes</span><i></i><span>Aparadores</span><i></i><span>Mesa posta</span><i></i><span>Vasos e castiçais</span><i></i><span>Presentes de Natal</span><i></i></div>
+          <div class="letreiro__item"><span>Estantes</span><i></i><span>Aparadores</span><i></i><span>Mesa posta</span><i></i><span>Vasos e castiçais</span><i></i><span>Presentes de Natal</span><i></i></div>
+        </div>
       </div>
     </section>
 
@@ -138,7 +155,7 @@
         <div class="vitrine" id="vitrine"></div>
         <div class="vitrine__pe">
           <p>Não achou o que procura? Na loja tem mais do que cabe aqui.</p>
-          <a class="btn btn--escuro" href="https://wa.me/5521989315580" data-zap="Olá! Vim pelo site da João & Maria. Procuro uma peça que não vi na vitrine:"><svg aria-hidden="true"><use href="#i-zap"/></svg>Perguntar por outra peça</a>
+          <a class="btn btn--escuro" href="https://wa.me/5521989315580" data-zap="Olá! Vim pelo site da João & Maria. Procuro uma peça que não vi na vitrine:" data-ima><svg aria-hidden="true"><use href="#i-zap"/></svg>Perguntar por outra peça</a>
         </div>
       </div>
     </section>
@@ -167,9 +184,9 @@
           <h2>Procura uma peça na medida <em>do seu espaço?</em></h2>
           <p>Aparador para o corredor estreito, estante para a parede da sala, mesa para a varanda. Conte a ideia em três toques e pergunte à loja se dá para fazer.</p>
           <ol class="passos">
-            <li><span><b>Você conta a ideia</b> aqui ao lado.</span></li>
-            <li><span><b>Manda uma foto do espaço</b> e a medida na conversa.</span></li>
-            <li><span><b>A loja diz</b> se dá para fazer e quanto fica.</span></li>
+            <li class="passo"><span class="passo__n">01</span><span class="passo__txt"><b>Você conta a ideia</b> aqui ao lado.</span></li>
+            <li class="passo"><span class="passo__n">02</span><span class="passo__txt"><b>Manda uma foto do espaço</b> e a medida na conversa.</span></li>
+            <li class="passo"><span class="passo__n">03</span><span class="passo__txt"><b>A loja diz</b> se dá para fazer e quanto fica.</span></li>
           </ol>
         </div>
         <form class="sob__form" id="sob-form" novalidate>
@@ -197,7 +214,7 @@
             <input class="campo" type="text" name="medida" placeholder="ex.: 1,20 m de largura por 80 cm de altura" maxlength="120">
           </fieldset>
           <p class="sob__erro" id="sob-erro" hidden>Escolha que peça você quer.</p>
-          <button class="btn btn--escuro btn--largo" type="submit"><svg aria-hidden="true"><use href="#i-zap"/></svg>Perguntar no WhatsApp</button>
+          <button class="btn btn--escuro btn--largo" type="submit" data-ima><svg aria-hidden="true"><use href="#i-zap"/></svg>Perguntar no WhatsApp</button>
         </form>
       </div>
     </section>
@@ -245,13 +262,13 @@
           <p class="rotulo">Como chegar</p>
           <h2>Venha ver <em>de perto.</em></h2>
           <ul class="info">
-            <li><svg aria-hidden="true"><use href="#i-pino"/></svg><span>Rua Padre Tintório, 226<br>Várzea, Teresópolis - RJ</span></li>
+            <li><svg aria-hidden="true"><use href="#i-pino"/></svg><span>Rua Padre Tintório, 226<br>Várzea, Teresópolis, RJ</span></li>
             <li><svg aria-hidden="true"><use href="#i-relogio"/></svg><span data-cfg="horario"></span></li>
             <li><svg aria-hidden="true"><use href="#i-zap"/></svg><span>(21) 98931-5580</span></li>
           </ul>
           <div class="chegar__btns">
-            <a class="btn btn--cobre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-22.4129079,-42.965633" target="_blank" rel="noopener" data-rota><svg aria-hidden="true"><use href="#i-pino"/></svg>Traçar rota</a>
-            <a class="btn btn--linha" href="https://wa.me/5521989315580" data-zap="Olá! Vim pelo site da João & Maria e quero passar na loja. Qual o horário hoje?"><svg aria-hidden="true"><use href="#i-zap"/></svg>Avisar que vou</a>
+            <a class="btn btn--cobre" href="https://www.google.com/maps/dir/?api=1&amp;destination=-22.4129079,-42.965633" target="_blank" rel="noopener" data-rota data-ima><svg aria-hidden="true"><use href="#i-pino"/></svg>Traçar rota</a>
+            <a class="btn btn--linha" href="https://wa.me/5521989315580" data-zap="Olá! Vim pelo site da João & Maria e quero passar na loja. Qual o horário hoje?" data-ima><svg aria-hidden="true"><use href="#i-zap"/></svg>Avisar que vou</a>
           </div>
         </div>
         <div class="mapa" id="mapa">
@@ -275,7 +292,7 @@
         </a>
         <p class="rodape__frase">Fazendo arte em madeira e ferro. <em>Feito à mão.</em></p>
         <ul class="dados" role="list">
-          <li><svg aria-hidden="true"><use href="#i-pino"/></svg><span>Rua Padre Tintório, 226 · Várzea, Teresópolis - RJ</span></li>
+          <li><svg aria-hidden="true"><use href="#i-pino"/></svg><span>Rua Padre Tintório, 226 · Várzea, Teresópolis, RJ</span></li>
           <li><svg aria-hidden="true"><use href="#i-relogio"/></svg><span data-cfg="horario"></span></li>
           <li><svg aria-hidden="true"><use href="#i-zap"/></svg><a href="https://wa.me/5521989315580" data-zap="Olá! Vim pelo site da João & Maria.">(21) 98931-5580</a></li>
           <li><svg aria-hidden="true"><use href="#i-insta"/></svg><a href="https://www.instagram.com/atelierjoaoemaria_" target="_blank" rel="noopener">@atelierjoaoemaria_</a></li>
@@ -298,7 +315,7 @@
           <li><svg aria-hidden="true"><use href="#i-caixa"/></svg><span>Entrega: <span data-cfg="entrega"></span></span></li>
           <li><svg aria-hidden="true"><use href="#i-doc"/></svg><span>CNPJ: <span data-cfg="cnpj"></span></span></li>
         </ul>
-        <a class="btn btn--cobre rodape__zap" href="https://wa.me/5521989315580" data-zap="Olá! Vim pelo site da João & Maria e quero montar um pedido."><svg aria-hidden="true"><use href="#i-zap"/></svg>Chamar no WhatsApp</a>
+        <a class="btn btn--cobre rodape__zap" href="https://wa.me/5521989315580" data-zap="Olá! Vim pelo site da João & Maria e quero montar um pedido." data-ima><svg aria-hidden="true"><use href="#i-zap"/></svg>Chamar no WhatsApp</a>
       </section>
     </div>
     <div class="wrap rodape__base">
@@ -345,7 +362,13 @@
     <span><small>Site feito pela</small>Theatrum</span>
   </a>
 
-  <script src="js/config.js?v=2"></script>
-  <script src="js/main.js?v=2" defer></script>
+  <script src="js/config.js?v=3"></script>
+  <!-- movimento no molde da Aceno: versões fixas, com integridade (trocou a versão, refaça o hash) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js" integrity="sha384-XmJ9SoHtVOHoQUcKvFAzVXwdkKo1Ie3bhmSoIAkcdsHGaIrVJIkmozyq0FJeb/Ly" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js" integrity="sha384-wl5TeDVvOWt30Pbf8aSo2ZrzsOjddu3avOBvHe+p+OhJt9gP6w9YXmDkN5DK2/dF" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" integrity="sha384-SWJ0lLVRoipvHh59xj0pL7uC7Ih51F+5smaFtrG+2nr+TlDZU5SYJHmxfolbeNTr" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" integrity="sha384-jqpi9VmOdhyLoLURgjCn7EpnG9BbnHW57ibIZoeaIU+erWDH3k8fQQg0xH2ySjnw" crossorigin="anonymous" defer></script>
+  <script src="js/movimento.js?v=1" defer></script>
+  <script src="js/main.js?v=3" defer></script>
 </body>
 </html>

@@ -7,7 +7,9 @@
   var MOVE = !STILL && !matchMedia('(prefers-reduced-motion: reduce)').matches;
   var CAT_NOME = { moveis: 'Móveis', mesa: 'Mesa posta', decoracao: 'Decoração' };
   var PECAS = [], POR_ID = {}, CATS = [];
-  var filtroAtual = 'todas';
+  var filtroAtual = 'todas', vitrinePronta = false;
+  // movimento (js/movimento.js); sem ele, o básico continua funcionando
+  var JMM = window.JMM || { revelar: function () {}, troca: function () {}, travar: function () {}, rolar: function (el) { el.scrollIntoView(); } };
 
   function $(s, el) { return (el || document).querySelector(s); }
   function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
@@ -119,7 +121,7 @@
       if (d < 0 && it && it.q === 1) remove(id); else qtd(id, d);
     } else if (b.hasAttribute('data-vai')) {
       var v = b.getAttribute('data-vai'); fechaLista();
-      if (v === 'sob-medida') location.hash = '#sob-medida'; else { filtra(v); $('#pecas').scrollIntoView({ behavior: MOVE ? 'smooth' : 'auto' }); }
+      if (v === 'sob-medida') JMM.rolar($('#sob-medida')); else { filtra(v); JMM.rolar($('#pecas')); }
     }
   });
 
@@ -136,10 +138,10 @@
 
   var gaveta = $('#gaveta'), ultimoFoco = null;
   function abreLista() {
-    ultimoFoco = document.activeElement; gaveta.hidden = false; document.body.style.overflow = 'hidden';
+    ultimoFoco = document.activeElement; gaveta.hidden = false; document.body.style.overflow = 'hidden'; JMM.travar(true);
     $('.gaveta__painel').focus();
   }
-  function fechaLista() { gaveta.hidden = true; document.body.style.overflow = ''; if (ultimoFoco) ultimoFoco.focus(); }
+  function fechaLista() { gaveta.hidden = true; document.body.style.overflow = ''; JMM.travar(false); if (ultimoFoco) ultimoFoco.focus(); }
   $$('[data-abre-lista]').forEach(function (b) { b.addEventListener('click', abreLista); });
   $$('[data-fecha-lista]').forEach(function (b) { b.addEventListener('click', fechaLista); });
   document.addEventListener('keydown', function (e) {
@@ -178,6 +180,8 @@
         '</article>';
     }).join('');
     atualiza();
+    if (vitrinePronta) JMM.troca($$('.peca'));
+    vitrinePronta = true;
   }
   $('#vitrine').addEventListener('click', function (e) {
     var b = e.target.closest('.peca__add'); if (!b) return;
@@ -192,13 +196,13 @@
 
     $('#cats').innerHTML = CATS.map(function (c) {
       var fotoPeca = PECAS.filter(function (x) { return x.foto === c.foto; })[0] || {};
-      return '<button type="button" class="cat rv" data-f="' + c.id + '">' + foto({ foto: c.foto, grande: fotoPeca.grande, nome: '' }, '(max-width: 900px) 50vw, 25vw').replace('alt=""', 'alt="" aria-hidden="true"') +
+      return '<button type="button" class="cat" data-f="' + c.id + '">' + foto({ foto: c.foto, grande: fotoPeca.grande, nome: '' }, '(max-width: 900px) 50vw, 25vw').replace('alt=""', 'alt="" aria-hidden="true"') +
         '<span class="cat__txt"><b>' + esc(c.nome) + '</b><span>' + esc(c.texto) + '</span><i>Ver peças <svg aria-hidden="true"><use href="#i-seta"/></svg></i></span></button>';
     }).join('');
     $('#cats').addEventListener('click', function (e) {
       var b = e.target.closest('.cat'); if (!b) return;
       filtra(b.getAttribute('data-f'));
-      $('#filtros').scrollIntoView({ behavior: MOVE ? 'smooth' : 'auto', block: 'start' });
+      JMM.rolar($('#filtros'));
     });
 
     function conta(c) { return PECAS.filter(function (p) { return c.porTag ? p.tags.indexOf(c.id) > -1 : p.categoria === c.id; }).length; }
@@ -208,7 +212,7 @@
 
     $('#presentes').innerHTML = (d.presentes || []).map(function (g, n) {
       var ps = g.ids.map(function (id) { return POR_ID[id]; }).filter(Boolean);
-      return '<div class="presente rv"><h3>' + esc(g.titulo) + '</h3><p>' + esc(g.texto) + '</p>' +
+      return '<div class="presente"><h3>' + esc(g.titulo) + '</h3><p>' + esc(g.texto) + '</p>' +
         '<div class="presente__itens">' + ps.slice(0, 3).map(function (p) { return foto(p, '64px').replace('alt="', 'title="' + esc(p.nome) + '" alt="'); }).join('') + '</div>' +
         '<button type="button" class="btn btn--cobre" data-presente="' + n + '"><svg aria-hidden="true"><use href="#i-mais"/></svg>Pôr na minha lista</button></div>';
     }).join('');
@@ -220,7 +224,7 @@
     });
 
     desenhaVitrine();
-    observa();
+    JMM.revelar();
   }
 
   fetch('data/pecas.json?v=1').then(function (r) { return r.json(); }).then(monta).catch(function () {
@@ -248,6 +252,7 @@
       return '<details id="duvida-' + q.id + '"><summary>' + esc(q.p) + '</summary><p>' + ph(q.r) + '</p></details>';
     }).join('');
     if (STILL) $$('#faq details').forEach(function (x) { x.open = true; });
+    JMM.revelar($('#faq'));
     var h = location.hash, alvo = h && document.getElementById(h.slice(1));
     if (alvo && alvo.tagName === 'DETAILS') { alvo.open = true; alvo.scrollIntoView(); }
   }).catch(function () {});
@@ -283,13 +288,15 @@
   });
 
   /* ---------- Barra flutuante depois da primeira tela ---------- */
-  var flutua = $('#flutua'), hero = $('#hero');
+  var flutua = $('#flutua'), hero = $('#hero'), rodape = $('#rodape'), foraHero = false, noRodape = false;
+  function mostraFlutua() {
+    var ver = foraHero && !noRodape;
+    flutua.classList.toggle('ver', ver); document.body.classList.toggle('barra', ver); document.body.classList.toggle('no-rodape', noRodape);
+    if (ver) flutua.removeAttribute('inert'); else flutua.setAttribute('inert', '');
+  }
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      var fora = !es[0].isIntersecting;
-      flutua.classList.toggle('ver', fora); document.body.classList.toggle('barra', fora);
-      if (fora) flutua.removeAttribute('inert'); else flutua.setAttribute('inert', '');
-    }, { threshold: 0.05 }).observe(hero);
+    new IntersectionObserver(function (es) { foraHero = !es[0].isIntersecting; mostraFlutua(); }, { threshold: 0.05 }).observe(hero);
+    if (rodape) new IntersectionObserver(function (es) { noRodape = es[0].isIntersecting; mostraFlutua(); }, { threshold: 0.15 }).observe(rodape);
   }
 
   /* ---------- Menu acende a seção à vista ---------- */
@@ -305,15 +312,4 @@
     secs.forEach(function (s) { io.observe(s); });
   }
 
-  /* ---------- Entradas ---------- */
-  function observa() {
-    var els = $$('.rv:not(.dentro)');
-    if (!MOVE || !('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('dentro'); }); return; }
-    var io2 = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('dentro'); io2.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    els.forEach(function (e) { io2.observe(e); });
-  }
-  $$('.secao h2, .fatos > div, .galeria img, .natal__foto, .sob__form, .mapa').forEach(function (e) { e.classList.add('rv'); });
-  observa();
 })();

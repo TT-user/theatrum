@@ -9,7 +9,7 @@ window.JM = {
   instagram: 'https://www.instagram.com/atelierjoaoemaria_', // do QR do cartão
   instagramUser: '@atelierjoaoemaria_',
   endereco: 'Rua Padre Tintório, 226',
-  bairro: 'Várzea, Teresópolis - RJ',
+  bairro: 'Várzea, Teresópolis, RJ',
   // Ponto da loja: o Street View que o Matheus mandou em 28/11/2026 (o Google chama o ponto de
   // "110 R. Padre Tintório"; o cartão diz 226). Mapa, rota e fachada saem daqui.
   geo: { lat: -22.4129079, lng: -42.965633 },

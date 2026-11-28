@@ -1247,7 +1247,20 @@ Carregado em todas as páginas do site principal (as mesmas do UET). Desde
   lado, atendimento (e-mail, pagamento, entrega, CNPJ). O QR é provisório e abre o ponto no mapa,
   com aviso amarelo: a loja não tem perfil no Google; quando tiver, gere de novo com o link de
   avaliação (`interno/clientes/joaoemaria/qr/gerar.cjs`, que lê o `js/vendor/qrcode.min.js` por
-  `vm`, porque o repositório é `"type": "module"`). CSS e JS com `?v=` (mudou, sobe). Cores do
+  `vm`, porque o repositório é `"type": "module"`). **Movimento no molde da Aceno** (pedido de
+  28/11/2026; exceção à regra de não usar biblioteca, como na Agrega e na Aceno): GSAP 3.15.0 com
+  ScrollTrigger e SplitText e Lenis 1.3.26 do jsDelivr, mesmas versões e hashes de integridade da
+  Aceno, e o `js/movimento.js` (adaptado do `comum.js` de lá): rolagem suave (links internos param
+  logo abaixo do topo), título do hero e das seções subindo linha a linha por trás de uma máscara,
+  cards em cascata (e de novo a cada filtro da vitrine, `JMM.troca`), botões `[data-ima]`
+  magnéticos, sublinhado cobre que corre no link da seção à vista, letreiro do hero andando (parado
+  fora da tela), foto do hero inclinando com o mouse até 6 graus e a trilha tracejada dos passos do
+  sob medida, que acende cada círculo. A gaveta da lista para o Lenis (`JMM.travar`). O `<head>`
+  põe `.anima`, que esconde as entradas até o GSAP assumir; sem a CDN, com movimento reduzido ou em
+  `?still=1`, tudo aparece parado. Os botões flutuantes somem no rodapé. Rótulo de seção sem o traço
+  na frente e endereço como "Teresópolis, RJ", a pedido (o traço parecia travessão). Testar âncora
+  com clique de mouse nas coordenadas: o `click` do Playwright rola o menu fixo até a vista e joga a
+  página para o topo antes. CSS e JS com `?v=` (mudou, sobe). Cores do
   cartão (carvão `#1C1917`, cobre `#B87352`; texto cobre sobre claro `#8A4F33`) e linho da parede;
   Cormorant Garamond e Jost servidas daqui. O Cormorant do Google não tem algarismo alinhado:
   número de telefone em título vai na Jost (`.num`). Instagram @atelierjoaoemaria_ lido do QR do
