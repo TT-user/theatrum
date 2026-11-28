@@ -19,5 +19,11 @@ window.JM = {
   pagamento: null,      // ex.: 'Pix, cartão de crédito e débito'
   cnpj: null,
   sobMedida: null,      // null: prévia mostra com aviso; true: confirmado; false: tira a seção e os links
-  web3formsKey: null    // site final: cópia da lista por e-mail
+  web3formsKey: null,   // site final: cópia da lista por e-mail
+  // Painel de estoque (painel/): com url e chave, as peças vêm do Supabase e o painel pede login.
+  // Sem elas, o painel funciona em demonstração, gravando só no aparelho. Passo a passo em
+  // docs/joaoemaria-painel.md. A chave aqui é a "anon public" (pública de propósito); a
+  // "service_role" nunca entra no site.
+  supabase: { url: null, chave: null },
+  avisoUltimas: 0       // com 2, por exemplo, a peça com 2 ou menos no estoque ganha o selo "Últimas unidades"
 };

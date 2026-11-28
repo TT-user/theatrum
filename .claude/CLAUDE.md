@@ -1260,7 +1260,23 @@ Carregado em todas as páginas do site principal (as mesmas do UET). Desde
   `?still=1`, tudo aparece parado. Os botões flutuantes somem no rodapé. Rótulo de seção sem o traço
   na frente e endereço como "Teresópolis, RJ", a pedido (o traço parecia travessão). Testar âncora
   com clique de mouse nas coordenadas: o `click` do Playwright rola o menu fixo até a vista e joga a
-  página para o topo antes. CSS e JS com `?v=` (mudou, sobe). Cores do
+  página para o topo antes. **Painel de estoque** (`/joaoemaria/painel/`, desde 28/11/2026, a pedido):
+  a loja cadastra peça com foto (câmera do celular, reduzida no aparelho para 1000 px em WebP),
+  nome, categoria, descrição, valor (vazio vira "Consulte o valor"), estoque, Natal, ideia de
+  presente e "Mostrar no site"; muda o estoque com − e + na lista (vários toques viram uma
+  gravação). **Estoque 0 tira a peça do site sozinho** e ela volta quando o número sobe. Dados pelo
+  `js/estoque.js`, em três modos: `supabase` (com `supabase.url` e `.chave` no `config.js`;
+  login por e-mail e senha, só os e-mails da tabela `donos` gravam, e a regra do estoque está no
+  banco: a chave pública só lê peça com estoque e ativa; SQL e passo a passo em
+  `docs/joaoemaria-painel.md`; leitura anônima manda só o `apikey`, que serve para a chave anon e
+  para a publishable nova), `demo` (sem Supabase: o painel grava no aparelho, `localStorage`
+  `jm-painel-demo`, e o site aberto no mesmo aparelho mostra o resultado) e `arquivo` (o
+  `data/pecas.json`, que agora tem `estoque`, `natal` e `ideia`; categorias e ideias de presente
+  saem sempre dele). Fora da prévia o valor vazio mostra "Consulte o valor" em vez do placeholder; a
+  lista de pedido não deixa pedir mais que o estoque e avisa quando uma peça dela esgotou;
+  `avisoUltimas` no `config.js` liga o selo "Últimas unidades". O painel não carrega o
+  `protecao.js` (é sistema, padrão 1B). Testado com uma imitação das rotas do Supabase (login,
+  REST, Storage) no servidor de teste. CSS e JS com `?v=` (mudou, sobe). Cores do
   cartão (carvão `#1C1917`, cobre `#B87352`; texto cobre sobre claro `#8A4F33`) e linho da parede;
   Cormorant Garamond e Jost servidas daqui. O Cormorant do Google não tem algarismo alinhado:
   número de telefone em título vai na Jost (`.num`). Instagram @atelierjoaoemaria_ lido do QR do

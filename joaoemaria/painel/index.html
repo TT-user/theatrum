@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel · João &amp; Maria</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1C1917">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="painel.css?v=1">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="jm-telhado" viewBox="0 0 48 22"><g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 21 24 2l22 19"/><path d="M24 9.5 37.5 21"/></g></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-menos" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M5 12h14"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></g></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></g></symbol>
+    <symbol id="i-sair" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5v16h-5"/><path d="M10 8l-4 4 4 4M6 12h10"/></g></symbol>
+    <symbol id="i-olho" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  </svg>
+
+  <header class="p-topo">
+    <div class="p-topo__in">
+      <a class="p-marca" href="./" aria-label="Painel da João & Maria">
+        <svg aria-hidden="true"><use href="#jm-telhado"/></svg>
+        <span>João <em>&amp;</em> Maria</span>
+        <small>Painel</small>
+      </a>
+      <nav class="p-topo__acoes">
+        <a class="p-botao p-botao--linha" href="../" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-olho"/></svg><span>Ver o site</span></a>
+        <button class="p-botao p-botao--linha" type="button" id="sair" hidden><svg aria-hidden="true"><use href="#i-sair"/></svg><span>Sair</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="p-demo" id="demo" hidden>
+    <p><b>Modo demonstração.</b> O que você muda aqui fica só neste aparelho. Abra o site neste mesmo aparelho para ver o resultado.</p>
+    <button type="button" class="p-link" id="recomecar">Recomeçar a demonstração</button>
+  </div>
+
+  <main class="p-main">
+    <section class="p-entrar" id="entrar" hidden aria-labelledby="entrar-titulo">
+      <h1 id="entrar-titulo">Entrar no painel</h1>
+      <p>Use o e-mail e a senha que a Theatrum cadastrou para a loja.</p>
+      <form id="form-entrar" novalidate>
+        <label>E-mail<input type="email" name="email" autocomplete="username" required></label>
+        <label>Senha<input type="password" name="senha" autocomplete="current-password" required></label>
+        <p class="p-erro" id="erro-entrar" role="alert" hidden></p>
+        <button class="p-botao p-botao--cobre p-botao--largo" type="submit">Entrar</button>
+      </form>
+    </section>
+
+    <section class="p-app" id="app" hidden aria-labelledby="app-titulo">
+      <div class="p-cab">
+        <h1 id="app-titulo">Peças da loja</h1>
+        <p>Peça com estoque <b>0</b> sai do site sozinha e volta quando você aumenta o número.</p>
+      </div>
+      <div class="p-resumo" id="resumo" aria-live="polite"></div>
+      <div class="p-barra">
+        <label class="p-busca"><svg aria-hidden="true"><use href="#i-busca"/></svg><span class="sr">Buscar peça</span><input type="search" id="busca" placeholder="Buscar peça" autocomplete="off"></label>
+        <div class="p-filtros" id="filtros" role="group" aria-label="Mostrar">
+          <button type="button" data-filtro="todas" aria-pressed="true">Todas</button>
+          <button type="button" data-filtro="no-site" aria-pressed="false">No site</button>
+          <button type="button" data-filtro="esgotada" aria-pressed="false">Esgotadas</button>
+          <button type="button" data-filtro="escondida" aria-pressed="false">Escondidas</button>
+        </div>
+      </div>
+      <p class="p-carregando" id="carregando">Carregando as peças…</p>
+      <ul class="p-lista" id="lista" aria-label="Peças"></ul>
+      <button class="p-botao p-botao--cobre p-nova" type="button" id="nova"><svg aria-hidden="true"><use href="#i-mais"/></svg>Nova peça</button>
+    </section>
+  </main>
+
+  <dialog class="p-editor" id="editor" aria-labelledby="editor-titulo">
+    <form id="form-peca" method="dialog" novalidate>
+      <header class="p-editor__cab">
+        <h2 id="editor-titulo">Nova peça</h2>
+        <button type="button" class="p-x" data-fechar aria-label="Fechar sem salvar"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="p-editor__corpo">
+        <div class="p-foto">
+          <div class="p-foto__quadro" id="foto-quadro"><span>Sem foto</span></div>
+          <label class="p-botao p-botao--linha-escuro">
+            <svg aria-hidden="true"><use href="#i-camera"/></svg><span id="foto-rotulo">Tirar ou escolher foto</span>
+            <input type="file" name="foto" accept="image/*" class="sr">
+          </label>
+          <small>A foto é reduzida antes de enviar. De pé, como no site, fica melhor.</small>
+        </div>
+        <label>Nome da peça<input type="text" name="nome" maxlength="80" required placeholder="ex.: Aparador de ferro e madeira"></label>
+        <fieldset class="p-chips">
+          <legend>Categoria</legend>
+          <label><input type="radio" name="categoria" value="moveis" checked><span>Móveis</span></label>
+          <label><input type="radio" name="categoria" value="mesa"><span>Mesa posta</span></label>
+          <label><input type="radio" name="categoria" value="decoracao"><span>Decoração</span></label>
+        </fieldset>
+        <label><span>Descrição curta <small>(opcional)</small></span><input type="text" name="material" maxlength="120" placeholder="ex.: madeira e ferro · 1,20 m de largura"></label>
+        <div class="p-duas">
+          <label><span>Valor <small>(opcional)</small></span><input type="text" name="valor" inputmode="decimal" placeholder="ex.: 189,90"></label>
+          <div class="p-campo">
+            <span class="p-campo__rot" id="rot-estoque">Estoque</span>
+            <div class="p-estoque p-estoque--grande" role="group" aria-labelledby="rot-estoque">
+              <button type="button" data-passo="-1" aria-label="Diminuir o estoque"><svg aria-hidden="true"><use href="#i-menos"/></svg></button>
+              <input type="number" name="estoque" min="0" max="9999" step="1" value="1" inputmode="numeric" aria-labelledby="rot-estoque">
+              <button type="button" data-passo="1" aria-label="Aumentar o estoque"><svg aria-hidden="true"><use href="#i-mais"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <p class="p-dica">Sem valor, o site mostra "Consulte o valor". Com estoque 0, a peça fica guardada aqui e não aparece no site.</p>
+        <label class="p-check"><input type="checkbox" name="natal"><span>Aparece no Especial de Natal</span></label>
+        <label><span>Ideia de presente <small>(opcional)</small></span>
+          <select name="ideia">
+            <option value="">Nenhuma</option>
+            <option value="ceia">Para a ceia</option>
+            <option value="casa">Para quem recebe em casa</option>
+            <option value="lembranca">Lembrança com carinho</option>
+          </select>
+        </label>
+        <label class="p-check"><input type="checkbox" name="ativo" checked><span>Mostrar no site quando tiver estoque</span></label>
+        <p class="p-erro" id="erro-peca" role="alert" hidden></p>
+      </div>
+      <footer class="p-editor__pe">
+        <button type="button" class="p-link p-link--perigo" id="apagar" hidden>Apagar peça</button>
+        <button type="button" class="p-botao p-botao--linha-escuro" data-fechar>Cancelar</button>
+        <button type="submit" class="p-botao p-botao--cobre" id="salvar">Salvar</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div class="p-aviso" id="aviso" role="status" aria-live="polite"></div>
+
+  <script src="../js/config.js?v=4"></script>
+  <script src="../js/estoque.js?v=1"></script>
+  <script src="painel.js?v=1" defer></script>
+</body>
+</html>
