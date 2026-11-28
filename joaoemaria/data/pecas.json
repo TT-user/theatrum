@@ -1,0 +1,28 @@
+{
+  "_leia": "Peças fotografadas na loja em novembro de 2026. Nome descreve o que aparece na foto; troque pelo nome que a loja usa. 'valor': null mostra placeholder; com número (ex.: 189.9) mostra 'R$ 189,90'. 'categoria': moveis, mesa, decoracao. 'tags': natal, presente. 'foto': nome do arquivo em assets/pecas/ sem o tamanho; 'grande': true quando existe a versão de 480 px. 'ativo': false esconde a peça.",
+  "categorias": [
+    { "id": "moveis", "nome": "Móveis em madeira e ferro", "curto": "Móveis", "foto": "estante", "texto": "Estantes, aparadores e mesas com estrutura de ferro e tampo de madeira." },
+    { "id": "mesa", "nome": "Mesa posta", "curto": "Mesa posta", "foto": "mesa-natal", "texto": "Sousplat, cestos, tábuas e porta-vinho para receber bem." },
+    { "id": "decoracao", "nome": "Decoração e presentes", "curto": "Decoração", "foto": "vasos-verdes", "texto": "Vasos, castiçais, blocos e placas com frase." },
+    { "id": "natal", "nome": "Especial de Natal", "curto": "Natal", "foto": "cesta-coracao", "texto": "Peças para a ceia e para presentear neste fim de ano.", "porTag": true }
+  ],
+  "pecas": [
+    { "id": "estante", "nome": "Estante de ferro e madeira", "categoria": "moveis", "material": "estrutura de ferro · prateleiras de madeira", "foto": "estante", "grande": true, "valor": null, "tags": [] },
+    { "id": "carrinho", "nome": "Aparador de ferro com prateleiras", "categoria": "moveis", "material": "ferro preto · tampo e base de madeira", "foto": "carrinho-aparador", "grande": true, "valor": null, "tags": [] },
+    { "id": "mesa-jantar", "nome": "Mesa de jantar madeira e ferro", "categoria": "moveis", "material": "tampo de madeira · pés de ferro", "foto": "mesa-natal", "grande": true, "valor": null, "tags": ["natal"] },
+    { "id": "cestos", "nome": "Cestos de palha para pão", "categoria": "mesa", "material": "fibra trançada", "foto": "cestos-palha", "valor": null, "tags": ["natal", "presente"] },
+    { "id": "porta-vinho", "nome": "Porta-vinho com suporte de taça", "categoria": "mesa", "material": "madeira · lugar para a garrafa e a taça", "foto": "porta-vinho", "valor": null, "tags": ["natal", "presente"] },
+    { "id": "tabua", "nome": "Tábua decorada com margaridas", "categoria": "mesa", "material": "madeira com margaridas", "foto": "tabua-margaridas", "valor": null, "tags": ["presente"] },
+    { "id": "garrafas", "nome": "Garrafas de madeira e bandeja", "categoria": "mesa", "material": "garrafas de madeira · bandeja com alças", "foto": "garrafas-bandeja", "grande": true, "valor": null, "tags": ["presente"] },
+    { "id": "cesta-coracao", "nome": "Porta-tábuas com placa de coração", "categoria": "decoracao", "material": "madeira e tela de ferro · placa \"É preciso paz pra poder sorrir\"", "foto": "cesta-coracao", "grande": true, "valor": null, "tags": ["natal", "presente"] },
+    { "id": "familia", "nome": "Blocos \"família\"", "categoria": "decoracao", "material": "madeira pintada de branco", "foto": "blocos-familia", "valor": null, "tags": ["natal", "presente"] },
+    { "id": "castical", "nome": "Castiçal de ferro para três velas", "categoria": "decoracao", "material": "metal escuro · três velas", "foto": "castical", "grande": true, "valor": null, "tags": ["natal", "presente"] },
+    { "id": "vasos-verdes", "nome": "Vasos verde-oliva", "categoria": "decoracao", "material": "dois tamanhos", "foto": "vasos-verdes", "valor": null, "tags": ["presente"] },
+    { "id": "vasos-pretos", "nome": "Vasos gota pretos", "categoria": "decoracao", "material": "acabamento preto fosco", "foto": "vasos-pretos", "valor": null, "tags": [] }
+  ],
+  "presentes": [
+    { "titulo": "Para a ceia", "texto": "O que vai à mesa na noite de Natal.", "ids": ["cestos", "castical", "porta-vinho"] },
+    { "titulo": "Para quem recebe em casa", "texto": "Presente que fica à vista na cozinha e na sala.", "ids": ["tabua", "garrafas", "cesta-coracao"] },
+    { "titulo": "Lembrança com carinho", "texto": "Peças pequenas, com frase, para a família.", "ids": ["familia", "vasos-verdes"] }
+  ]
+}

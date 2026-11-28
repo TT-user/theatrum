@@ -1221,6 +1221,33 @@ Carregado em todas as páginas do site principal (as mesmas do UET). Desde
   com `utm_campaign=viajecomcirene`, OG em `og-image-v2.jpg`, com a foto do grupo (HTML em `interno/clientes/viajecomcirene/og/`).
   Fontes de cada fato e pendências em `interno/clientes/viajecomcirene/README.md`, fora do git.
 
+- `/joaoemaria/` — prévia do site da João & Maria (móveis e decoração em madeira e ferro, "feito à
+  mão", Rua Padre Tintório, 226, Várzea, Teresópolis, RJ; dona Elaine), desde 28/11/2026, **na raiz
+  enquanto a cliente decide** (`SITES` da `/projetos/` com `{ raiz: true }`, capa em
+  `projetos/img/joaoemaria-*`). Feita a partir do cartão, de quatro fotos da loja e de um plano do
+  Gemini, no formato do Plano Completo: uma página com vitrine e **lista de pedido** (cada peça tem
+  "Pôr na lista"; a gaveta junta as peças com quantidade, nome opcional e "retiro na loja / quero
+  saber da entrega" e manda tudo mastigado no WhatsApp, `localStorage` `jm-lista`). Peças em
+  `data/pecas.json`: são recortes das fotos da loja (`interno/clientes/joaoemaria/recortes.mjs`),
+  nome descritivo e `valor: null` (placeholder) até a loja confirmar; categorias Móveis, Mesa
+  posta, Decoração e Natal (por tag); o material de cada uma só diz o que a foto mostra (nada de
+  "maciça" ou "cerâmica" sem a loja confirmar). Seções: hero com a foto da loja em arco e sem faixa
+  de confiança (cada informação uma vez só; o letreiro cobre lista outros produtos),
+  categorias e vitrine, Especial de Natal (três ideias de presente que põem as peças na lista),
+  sob medida (três toques que montam a pergunta "vocês fazem?"; `sobMedida` no `js/config.js`:
+  `null` mostra com aviso amarelo, `true` tira o aviso, `false` tira seção, links, dúvida e o
+  caminho da lista vazia), a loja (galeria e fatos),
+  dúvidas (`data/faq.json`) e como chegar (mapa só no clique sobre a foto do balcão). Cores do
+  cartão (carvão `#1C1917`, cobre `#B87352`; texto cobre sobre claro `#8A4F33`) e linho da parede;
+  Cormorant Garamond e Jost servidas daqui. O Cormorant do Google não tem algarismo alinhado:
+  número de telefone em título vai na Jost (`.num`). Instagram @atelierjoaoemaria_ lido do QR do
+  cartão. O domínio impresso no cartão, `joaoemariaartes.com.br`, está registrado e mostra uma loja
+  virtual "fora de serviço". Sem perfil no Google ainda, então sem QR de avaliação. Mesmo padrão:
+  `.htaccess` e meta com noindex, faixa de prévia, sem UET, `js/protecao.js`, marca d'água com
+  `utm_campaign=joaoemaria` (no celular só aparece junto da barra de baixo, para não cobrir os botões
+  do hero), OG em `og-image-v1.jpg` (HTML em `interno/clientes/joaoemaria/og/`). Fontes e
+  pendências em `interno/clientes/joaoemaria/README.md`, fora do git.
+
 - **Página "Fale conosco" (`contato/`), na O2, na Zini, na RAR e na Mega, desde 21/10/2026:** canal oficial de
   elogio, sugestão, reclamação, dúvida e contato comercial, no menu e no rodapé delas. Canais
   (WhatsApp, telefone, e-mail, recepção) e horário de atendimento; formulário com tipo, quem fala,

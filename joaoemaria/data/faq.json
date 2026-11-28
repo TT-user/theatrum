@@ -1,0 +1,11 @@
+{
+  "_leia": "Texto entre colchetes vira placeholder amarelo. id vira âncora (#duvida-<id>). sob: true some quando sobMedida é false no config.js.",
+  "duvidas": [
+    { "id": "valores", "p": "Onde vejo o preço das peças?", "r": "Monte a sua lista e mande no WhatsApp: a loja responde com o valor e se a peça está disponível. [CONFIRMAR: a loja prefere mostrar o preço no site?]" },
+    { "id": "sob-medida", "sob": true, "p": "Vocês fazem móvel sob medida?", "r": "[REVISAR COM O CLIENTE: a loja faz peças sob encomenda em madeira e ferro? Qual o prazo médio?]" },
+    { "id": "entrega", "p": "Vocês entregam?", "r": "[CONFIRMAR: entrega em Teresópolis, outras cidades e como é cobrada.]" },
+    { "id": "pagamento", "p": "Quais as formas de pagamento?", "r": "[CONFIRMAR: Pix, cartão, parcelamento.]" },
+    { "id": "presente", "p": "Vocês embrulham para presente?", "r": "[CONFIRMAR: embalagem de presente e se tem custo.]" },
+    { "id": "loja", "p": "Posso ver as peças antes de levar?", "r": "Pode. A loja fica na Rua Padre Tintório, 226, na Várzea, em Teresópolis. Horário: [CONFIRMAR horário de funcionamento]." }
+  ]
+}
