@@ -69,7 +69,9 @@
   /* Hero do tamanho da tela no computador */
   function medeAcima() {
     var h = $('#hero'), l = $('.letreiro');
-    document.documentElement.style.setProperty('--acima', Math.round(h.getBoundingClientRect().top + scrollY + l.offsetHeight) + 'px');
+    var topo = Math.round(h.getBoundingClientRect().top + scrollY);
+    document.documentElement.style.setProperty('--hero-topo', topo + 'px');
+    document.documentElement.style.setProperty('--acima', topo + l.offsetHeight + 'px');
   }
   medeAcima(); addEventListener('resize', medeAcima); addEventListener('load', medeAcima);
 

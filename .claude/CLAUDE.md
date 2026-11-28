@@ -1232,7 +1232,15 @@ Carregado em todas as páginas do site principal (as mesmas do UET). Desde
   nome descritivo e `valor: null` (placeholder) até a loja confirmar; categorias Móveis, Mesa
   posta, Decoração e Natal (por tag); o material de cada uma só diz o que a foto mostra (nada de
   "maciça" ou "cerâmica" sem a loja confirmar). Seções: hero com a foto da loja em arco e sem faixa
-  de confiança (cada informação uma vez só; o letreiro cobre lista outros produtos),
+  de confiança (cada informação uma vez só; o letreiro cobre lista outros produtos). **O hero cabe
+  na primeira tela em qualquer aparelho** (medido em 28/11/2026 em janelas reais, de 1920x950 a
+  360x640 e 375x560): no computador a foto acompanha a altura da janela (mínimo de 300 px abaixo de
+  760 px de altura); até 900 px de largura o hero tem a altura da tela menos faixa e topo
+  (`--hero-topo`, medido no `main.js`), a foto fica com o que sobra do texto, os botões ficam lado a
+  lado e só a frase da ação aparece (`.lead-pc` some abaixo de 640 px); em tela baixa (até 620 px de
+  altura) a foto vira fundo do texto. A faixa de prévia vira uma linha no celular. O cabeçalho da
+  vitrine tem título à esquerda e texto à direita, alinhados pela base (`.cab--lado-a-lado`), e o
+  título dos cartões de categoria ocupa sempre duas linhas de altura, para o texto começar junto;
   categorias e vitrine, Especial de Natal (três ideias de presente que põem as peças na lista),
   sob medida (três toques que montam a pergunta "vocês fazem?"; `sobMedida` no `js/config.js`:
   `null` mostra com aviso amarelo, `true` tira o aviso, `false` tira seção, links, dúvida e o

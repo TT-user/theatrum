@@ -24,7 +24,7 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <!-- CSS do Lenis: só vale depois que o script dele liga, então não trava a primeira pintura -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.css" integrity="sha384-gvLq/iOMNnPchdosgVym5huSVkKipHCQaqSw2Eg0V52Mzmlf169ZOsXcNc2cNu8x" crossorigin="anonymous" media="print" onload="this.media='all'">
@@ -89,7 +89,7 @@
   </svg>
 
   <!-- Faixa de prévia: apague este elemento para a versão final -->
-  <div id="demo-bar">Prévia criada pela <strong>Theatrum</strong> para a João &amp; Maria · <span class="ph">amarelo</span> = falta confirmar com você</div>
+  <div id="demo-bar"><span class="so-cel">Prévia </span><span class="lead-pc">Prévia criada pela </span><strong>Theatrum</strong><span class="lead-pc"> para a João &amp; Maria</span> · <span class="ph">amarelo</span> = a confirmar</div>
 
   <header class="topo" id="topo">
     <div class="wrap topo__in">
@@ -119,7 +119,7 @@
         <div class="hero__txt">
           <p class="rotulo">Móveis e decoração · Várzea, Teresópolis</p>
           <h1>Arte em madeira e ferro, <em>feita à mão.</em></h1>
-          <p class="hero__lead">Estantes, aparadores, mesa posta e peças para a casa. Escolha aqui e mande a lista pronta no WhatsApp da loja.</p>
+          <p class="hero__lead"><span class="lead-pc">Estantes, aparadores, mesa posta e peças para a casa. </span>Escolha as peças aqui e mande a lista pronta no WhatsApp da loja.</p>
           <div class="hero__btns">
             <a class="btn btn--cobre" href="#pecas" data-ima>Ver as peças</a>
             <a class="btn btn--linha" href="https://wa.me/5521989315580" data-zap="Olá! Vim pelo site da João & Maria e quero conhecer as peças." data-ima><svg aria-hidden="true"><use href="#i-zap"/></svg>Falar com a loja</a>
@@ -144,7 +144,7 @@
     <!-- PEÇAS: categorias + vitrine com lista -->
     <section class="secao tema-claro" id="pecas">
       <div class="wrap">
-        <div class="cab">
+        <div class="cab cab--lado-a-lado">
           <p class="rotulo">A vitrine</p>
           <h2>Escolha as peças. <em>A loja responde com valor e disponibilidade.</em></h2>
           <p class="cab__lead">Toque em <b>Pôr na lista</b> nas que gostou. No fim, a lista vai pronta para o WhatsApp da loja, sem cadastro.</p>
@@ -180,9 +180,9 @@
       <div class="wrap sob">
         <div class="sob__txt">
           <p class="rotulo">Sob medida</p>
-          <p class="sob__aviso"><span class="ph">[REVISAR COM O CLIENTE: a loja faz peça sob encomenda? Qual o prazo? Se não fizer, a seção sai com sobMedida: false no config.js]</span></p>
           <h2>Procura uma peça na medida <em>do seu espaço?</em></h2>
           <p>Aparador para o corredor estreito, estante para a parede da sala, mesa para a varanda. Conte a ideia em três toques e pergunte à loja se dá para fazer.</p>
+          <p class="sob__aviso"><span class="ph">[REVISAR COM O CLIENTE: a loja faz peça sob encomenda? Qual o prazo? Se não fizer, a seção sai com sobMedida: false no config.js]</span></p>
           <ol class="passos">
             <li class="passo"><span class="passo__n">01</span><span class="passo__txt"><b>Você conta a ideia</b> aqui ao lado.</span></li>
             <li class="passo"><span class="passo__n">02</span><span class="passo__txt"><b>Manda uma foto do espaço</b> e a medida na conversa.</span></li>
@@ -370,6 +370,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js" integrity="sha384-SWJ0lLVRoipvHh59xj0pL7uC7Ih51F+5smaFtrG+2nr+TlDZU5SYJHmxfolbeNTr" crossorigin="anonymous" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" integrity="sha384-jqpi9VmOdhyLoLURgjCn7EpnG9BbnHW57ibIZoeaIU+erWDH3k8fQQg0xH2ySjnw" crossorigin="anonymous" defer></script>
   <script src="js/movimento.js?v=1" defer></script>
-  <script src="js/main.js?v=4" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </body>
 </html>
