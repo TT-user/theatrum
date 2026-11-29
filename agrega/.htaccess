@@ -1,10 +1,28 @@
-# A prévia saiu daqui em 29/10/2026 e mora em /acervo/agrega/, com senha. Este é o
-# endereço que foi mandado ao cliente: agora leva todo mundo para a home,
-# inclusive quem entrou no acervo. Os arquivos estão em acervo/agrega/.
-<IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteRule ^ https://usetheatrum.com.br/ [R=302,L]
+# Prévia de cliente na raiz enquanto a cliente decide: não indexar (vale para o
+# portal, /marketing, /print, /projeto-completo e /privacidade). Abre pelo link,
+# sem senha; só aparece na lista /projetos/ para quem tem a chave do acervo
+# (está no fechados.json com "raiz": true, por causa das avaliações com nome).
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
 </IfModule>
-<IfModule !mod_rewrite.c>
-  Require all denied
+
+# Cache: CSS, JS e JSON levam ?v= no endereço (mudou, sobe o número). Imagens não:
+# trocou uma foto, troque também o nome do arquivo, senão quem já visitou vê a antiga.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType text/javascript "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  # JSON curto de propósito: é o que a Agrega edita (serviços, time, produtos, dúvidas)
+  ExpiresByType application/json "access plus 1 hour"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  # vídeos da vitrine (assets/video/): como as imagens, trocou o vídeo, troque o nome
+  ExpiresByType video/mp4 "access plus 30 days"
+  ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
 </IfModule>

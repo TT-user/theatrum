@@ -536,10 +536,11 @@ Carregado em todas as páginas do site principal (as mesmas do UET). Desde
   `fechados.json`, não no `SITES`. **O repositório no GitHub é público:** quem lê o repositório vê
   o código de todos os sites e o valor do cookie; a senha só fecha a porta para quem chega pelo link.
 - `/acervo/` — **com senha desde 24/10/2026; desde 09/11/2026, só as prévias que esperam
-  autorização:** O2, Mega, Team Fornari, Gabriela Carolina, Bia De Luca, Nerd Club e Agrega, que têm
+  autorização:** O2, Mega, Team Fornari, Gabriela Carolina, Bia De Luca e Nerd Club, que têm
   antes e depois, depoimentos ou avaliações com nome de cliente. Lista no `acervo/fechados.json`
-  (lido pela `/projetos/`; nele está também a Viaje com Cirene, que fica na raiz) e capas em
-  `acervo/img/`; o `index.html` daqui só leva para `/projetos/`.
+  (lido pela `/projetos/`; nele estão também a Viaje com Cirene e, desde 29/11/2026, a Agrega, que
+  ficam na raiz e abrem pelo link sem senha, mas só aparecem na lista para quem tem a chave) e capas
+  em `acervo/img/`; o `index.html` daqui só leva para `/projetos/`.
   O `.htaccess` da pasta devolve o `entrar.html` para qualquer endereço dela sem o cookie
   `theatrum_acervo`, que o `entrar.html` grava (um ano, domínio inteiro) com o SHA-256 de
   `theatrum-acervo:` + senha. A senha não está no repositório; o Matheus tem. Cada prévia daqui tem
@@ -1076,7 +1077,7 @@ Carregado em todas as páginas do site principal (as mesmas do UET). Desde
   antigo manda para a home. O `previa.mjs` grava em `projetos/cafe-especial/` com base
   `/projetos/cafe-especial/`, e o `.htaccess` de lá, sem a condição do cookie, também sai dele.
 
-- `/acervo/agrega/` — prévia de duas empresas irmãs de Espera Feliz, MG, num domínio só, desde 24/10/2026,
+- `/agrega/` — prévia de duas empresas irmãs de Espera Feliz, MG, num domínio só, desde 24/10/2026,
   a partir de uma especificação em 13 seções (`interno/clientes/agrega/agrega-site.md`) e de prints do
   Instagram: a **Agrega Marketing** (@somosagrega, agência, objetivo agendar reunião) e a **Agrega
   Print** (@agrega.print, gráfica express, objetivo orçamento). Estático no molde da casa (a
@@ -1175,7 +1176,7 @@ Carregado em todas as páginas do site principal (as mesmas do UET). Desde
   (`og-portal-v1.jpg`, `og-marketing-v1.jpg`, `og-print-v1.jpg`, HTML em
   `interno/clientes/agrega/og/`). Fontes de cada dado e pendências em
   `interno/clientes/agrega/README.md`, fora do git.
-  **Fora do ar desde 28/10/2026.** Desde 29/10/2026 mora no acervo, com senha (ver `/acervo/`), e o endereço antigo manda para a home. Ficou com senha quando as outras abriram, em 09/11/2026: tem material que espera autorização (ver `/projetos/`).
+  **Fora do ar desde 28/10/2026.** De 29/10 a 29/11/2026 morou no acervo, com senha; desde 29/11/2026 está na raiz, no endereço acima, e abre pelo link sem senha (o endereço antigo que o cliente recebeu continua mandando para a home). Tem avaliações do Google com nome e autorização pendente, então fica fora da lista pública: no `fechados.json` com `"raiz": true`, só aparece na `/projetos/` para quem tem a chave do acervo.
 
 - `/viajecomcirene/` — prévia do site da Agência Viaje com Cirene (excursões de ônibus, pacotes com
   aéreo e cruzeiro; Av. Cap. Antônio Carlos de Souza, 529, Santa Maria, Carangola, MG; perfil do Google
