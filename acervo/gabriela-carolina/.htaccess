@@ -8,7 +8,7 @@
 # /acervo/ não valem aqui: sem o cookie da senha, mostra a tela de senha do acervo.
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteCond %{HTTP_COOKIE} !(^|;\s*)theatrum_acervo=9a41d2e1276d2343473ecd807d9db0b8dbb222f4ec7353f470c4beafd1a6d703(;|$)
+  RewriteCond %{HTTP_COOKIE} !(^|;\s*)theatrum_acervo=cc67b13b327a15be596ab221f10975f84647056b1b556fee5bbd826b71b01722(;|$)
   RewriteRule ^ /acervo/entrar.html [L]
 </IfModule>
 <IfModule !mod_rewrite.c>
