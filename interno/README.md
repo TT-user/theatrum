@@ -22,6 +22,11 @@ em HTML; a prévia com as fotos dela em `previa-demos/`) e `isa-rodrigues`
 (só a prévia, em `previa/`). As duas prévias viraram demos fictícias no
 portfólio: Beatriz Lemos e Lara Mendonça, em `/nutricao/demos/`.
 
+`dalitha` (loja de maquiagem: catálogo e painel de estoque, desde 09/12/2026)
+é aplicação própria, com git e briefing próprios (o `CLAUDE.md` de lá). Mora
+aqui só porque `interno/clientes/` fica fora do git deste site, que é público;
+abra o editor na pasta dela para trabalhar nela.
+
 ## Fora desta pasta, de propósito
 
 - `MazyOS/` e `Produto Digital/`: repositórios git próprios, ignorados aqui.
