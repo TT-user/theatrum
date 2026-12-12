@@ -1,0 +1,686 @@
+{
+  "_leia": [
+    "Vitrine da Tabaterê. Tudo o que a loja mostra sai daqui: mude preço, estoque e destaque neste arquivo.",
+    "n: número do produto na loja (o cliente pode pedir 'o #12'). Nunca reaproveite um número: produto que sai fica com estoque false ou é apagado, e o número dele não volta.",
+    "preco: em reais, com ponto (45.9). null = sem preço: na prévia (previa: true no js/config.js) aparece o amarelo [preço]; no site oficial o produto some da vitrine.",
+    "estoque: true ou false. false mostra 'Esgotado' e não deixa pôr na sacola.",
+    "destaque: true vem primeiro na vitrine e ganha o selo.",
+    "fotos: nomes em img/produtos/ sem o final (-480.webp e -720.webp). A foto da variação escolhida vem primeiro.",
+    "variacoes: as cores ou modelos. cor = bolinha (hex); cor2 = segunda cor, para peça de duas cores; foto = a foto daquela cor. preco dentro da variação vale só para ela.",
+    "kit: lista dos produtos (pelo id) que vão no kit. Regra de preço: o kit nunca custa mais que os mesmos itens avulsos.",
+    "PROIBIDO cadastrar essência, fumo ou qualquer produto com tabaco, e cigarro eletrônico, vape, pod ou refil (RDC 840/2023 e RDC 855/2024 da Anvisa, Lei 9.294/96)."
+  ],
+  "categorias": [
+    {
+      "id": "pratos",
+      "nome": "Pratos",
+      "desc": "Apara a cinza do carvão"
+    },
+    {
+      "id": "abafadores",
+      "nome": "Abafadores",
+      "desc": "Protege o carvão do vento"
+    },
+    {
+      "id": "rosh",
+      "nome": "Rosh",
+      "desc": "O fornilho, no alto do narguilé"
+    },
+    {
+      "id": "stems",
+      "nome": "Stems",
+      "desc": "O corpo do narguilé"
+    },
+    {
+      "id": "mangueiras",
+      "nome": "Mangueiras",
+      "desc": "De silicone ou já com piteira"
+    },
+    {
+      "id": "piteiras",
+      "nome": "Piteiras",
+      "desc": "A ponta da mangueira"
+    },
+    {
+      "id": "pegadores",
+      "nome": "Pegadores",
+      "desc": "Para mexer no carvão"
+    },
+    {
+      "id": "aluminio",
+      "nome": "Papel-alumínio",
+      "desc": "Folhas prontas para usar"
+    },
+    {
+      "id": "carvao",
+      "nome": "Carvão",
+      "desc": "Reposição da semana"
+    },
+    {
+      "id": "pecas",
+      "nome": "Peças e limpeza",
+      "desc": "Borrachas, escovas e furador"
+    },
+    {
+      "id": "kits",
+      "nome": "Kits",
+      "desc": "Combinações prontas"
+    }
+  ],
+  "produtos": [
+    {
+      "id": "t01",
+      "n": 1,
+      "nome": "Prato Anubis",
+      "categoria": "pratos",
+      "marca": "Anubis",
+      "descricao": "Prato liso com furo central e o logo da Anubis gravado; parte das cores é da linha Velvet Edition, com a escrita na borda. São 17 cores, e a foto de cada uma é da própria peça.",
+      "preco": null,
+      "estoque": true,
+      "destaque": true,
+      "fotos": [
+        "prato-velvet-vermelho"
+      ],
+      "variacoes": [
+        { "nome": "Vermelho", "cor": "#B0142C", "foto": "prato-velvet-vermelho" },
+        { "nome": "Pink", "cor": "#D81B6A", "foto": "prato-velvet-pink" },
+        { "nome": "Rosa", "cor": "#D497B0", "foto": "prato-velvet-rosa" },
+        { "nome": "Rosé", "cor": "#C9A3A8", "foto": "prato-velvet-rose" },
+        { "nome": "Roxo", "cor": "#9B1C9E", "foto": "prato-velvet-roxo" },
+        { "nome": "Azul", "cor": "#4AA3D0", "foto": "prato-velvet-azul" },
+        { "nome": "Azul-gelo", "cor": "#8FB3C4", "foto": "prato-velvet-azul-gelo" },
+        { "nome": "Azul acinzentado", "cor": "#8FA9C4", "foto": "prato-velvet-azul-acinzentado" },
+        { "nome": "Verde", "cor": "#1F6B34", "foto": "prato-velvet-verde" },
+        { "nome": "Verde-escuro", "cor": "#15502A", "foto": "prato-velvet-verde-escuro" },
+        { "nome": "Dourado", "cor": "#C99A3E", "foto": "prato-velvet-dourado" },
+        { "nome": "Laranja", "cor": "#D9973A", "foto": "prato-velvet-laranja" },
+        { "nome": "Cobre", "cor": "#7A3A1E", "foto": "prato-velvet-cobre" },
+        { "nome": "Chocolate", "cor": "#5A1F16", "foto": "prato-velvet-chocolate" },
+        { "nome": "Prata", "cor": "#C8C8C8", "foto": "prato-velvet-prata" },
+        { "nome": "Cinza", "cor": "#9A97A0", "foto": "prato-velvet-cinza" },
+        { "nome": "Grafite", "cor": "#7C766F", "foto": "prato-velvet-grafite" }
+      ]
+    },
+    {
+      "id": "t02",
+      "n": 2,
+      "nome": "Prato com urso gravado",
+      "categoria": "pratos",
+      "marca": null,
+      "descricao": "Prato liso com furo central e um urso gravado no metal. Oito cores.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "prato-urso-roxo"
+      ],
+      "variacoes": [
+        { "nome": "Roxo", "cor": "#9C1FA8", "foto": "prato-urso-roxo" },
+        { "nome": "Vermelho", "cor": "#B5122F", "foto": "prato-urso-vermelho" },
+        { "nome": "Pink", "cor": "#D7146E", "foto": "prato-urso-pink" },
+        { "nome": "Rosa", "cor": "#D58FAE", "foto": "prato-urso-rosa" },
+        { "nome": "Azul", "cor": "#0B6FB8", "foto": "prato-urso-azul" },
+        { "nome": "Azul-claro", "cor": "#3E9FD0", "foto": "prato-urso-azul-claro" },
+        { "nome": "Verde", "cor": "#156B2B", "foto": "prato-urso-verde" },
+        { "nome": "Dourado", "cor": "#C9A030", "foto": "prato-urso-dourado" }
+      ]
+    },
+    {
+      "id": "t03",
+      "n": 3,
+      "nome": "Prato com centro em degrau",
+      "categoria": "pratos",
+      "marca": null,
+      "descricao": "Prato com o centro em degrau ao redor do furo e a marca gravada na borda. Seis cores.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "prato-fundo-roxo"
+      ],
+      "variacoes": [
+        { "nome": "Roxo", "cor": "#8E1FB0", "foto": "prato-fundo-roxo" },
+        { "nome": "Pink", "cor": "#D81570", "foto": "prato-fundo-pink" },
+        { "nome": "Rosa", "cor": "#D88FAE", "foto": "prato-fundo-rosa" },
+        { "nome": "Azul", "cor": "#1A8FC4", "foto": "prato-fundo-azul" },
+        { "nome": "Azul-claro", "cor": "#8EC0DA", "foto": "prato-fundo-azul-claro" },
+        { "nome": "Cobre", "cor": "#B07A56", "foto": "prato-fundo-cobre" }
+      ]
+    },
+    {
+      "id": "t04",
+      "n": 4,
+      "nome": "Prato flor com relevo",
+      "categoria": "pratos",
+      "marca": null,
+      "descricao": "Prato em formato de flor, com relevo trabalhado. Rosa, prata ou preto; na pilha da loja tem outras cores (última foto), é só perguntar.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "prato-flor-rosa",
+        "prato-flor-cores"
+      ],
+      "variacoes": [
+        { "nome": "Rosa", "cor": "#E06AAE", "foto": "prato-flor-rosa" },
+        { "nome": "Prata", "cor": "#A9A9B3", "foto": "prato-flor-prata" },
+        { "nome": "Preto", "cor": "#222222", "foto": "prato-flor-preto" }
+      ]
+    },
+    {
+      "id": "t05",
+      "n": 5,
+      "nome": "Abafador com alça",
+      "categoria": "abafadores",
+      "marca": null,
+      "descricao": "Cobre o rosh e protege o carvão do vento. Tem alça para tirar sem encostar no metal e furos de ventilação.",
+      "preco": null,
+      "estoque": true,
+      "destaque": true,
+      "fotos": [
+        "abafador-azul"
+      ],
+      "variacoes": [
+        { "nome": "Azul-claro", "cor": "#8EC7EA", "foto": "abafador-azul" },
+        { "nome": "Vermelho", "cor": "#C4141F", "foto": "abafador-vermelho" },
+        { "nome": "Pink", "cor": "#E01478", "foto": "abafador-pink" }
+      ],
+      "fotosExtras": {
+        "Azul-claro": [
+          "abafador-azul-alca",
+          "abafador-azul-pilha"
+        ],
+        "Vermelho": [
+          "abafador-vermelho-alca"
+        ]
+      }
+    },
+    {
+      "id": "t06",
+      "n": 6,
+      "nome": "Rosh com ornamento dourado",
+      "categoria": "rosh",
+      "marca": null,
+      "descricao": "Rosh de cerâmica esmaltada com ornamento dourado. Preto ou azul-marinho.",
+      "preco": null,
+      "estoque": true,
+      "destaque": true,
+      "fotos": [
+        "rosh-dourado-preto"
+      ],
+      "variacoes": [
+        { "nome": "Preto", "cor": "#151515", "foto": "rosh-dourado-preto" },
+        { "nome": "Azul-marinho", "cor": "#1B1F4A", "foto": "rosh-dourado-marinho" }
+      ]
+    },
+    {
+      "id": "t07",
+      "n": 7,
+      "nome": "Rosh 2King amarelo",
+      "categoria": "rosh",
+      "marca": "2King",
+      "descricao": "Rosh de cerâmica amarelo, com o interior escuro e a marca 2King Bowl no pé.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "rosh-amarelo"
+      ]
+    },
+    {
+      "id": "t08",
+      "n": 8,
+      "nome": "Rosh preto e vermelho",
+      "categoria": "rosh",
+      "marca": null,
+      "descricao": "Rosh de cerâmica preto por fora e vermelho por dentro, com filete dourado na borda.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "rosh-preto-vermelho"
+      ]
+    },
+    {
+      "id": "t09",
+      "n": 9,
+      "nome": "Rosh rosa",
+      "categoria": "rosh",
+      "marca": null,
+      "descricao": "Rosh de cerâmica rosa com a marca gravada no pé.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "rosh-rosa"
+      ]
+    },
+    {
+      "id": "t10",
+      "n": 10,
+      "nome": "Rosh branco",
+      "categoria": "rosh",
+      "marca": null,
+      "descricao": "Rosh de cerâmica branco.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "rosh-branco"
+      ]
+    },
+    {
+      "id": "t11",
+      "n": 11,
+      "nome": "Stem pink com anéis",
+      "categoria": "stems",
+      "marca": null,
+      "descricao": "O corpo do narguilé: liga o rosh ao vaso e tem a saída da mangueira. Pink, com anéis em relevo.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "stem-pink"
+      ]
+    },
+    {
+      "id": "t12",
+      "n": 12,
+      "nome": "Stem azul",
+      "categoria": "stems",
+      "marca": null,
+      "descricao": "O corpo do narguilé: liga o rosh ao vaso e tem a saída da mangueira. Azul, com a marca gravada.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "stem-azul"
+      ]
+    },
+    {
+      "id": "t13",
+      "n": 13,
+      "nome": "Stem roxo",
+      "categoria": "stems",
+      "marca": null,
+      "descricao": "O corpo do narguilé: liga o rosh ao vaso e tem a saída da mangueira. Roxo.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "stem-roxo"
+      ]
+    },
+    {
+      "id": "t14",
+      "n": 14,
+      "nome": "Stem rosa metálico",
+      "categoria": "stems",
+      "marca": null,
+      "descricao": "O corpo do narguilé: liga o rosh ao vaso e tem a saída da mangueira. Rosa metálico.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "stem-rosa"
+      ]
+    },
+    {
+      "id": "t15",
+      "n": 15,
+      "nome": "Stem vermelho de duas saídas",
+      "categoria": "stems",
+      "marca": null,
+      "descricao": "O corpo do narguilé, vermelho, com duas saídas de mangueira.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "stem-vermelho"
+      ]
+    },
+    {
+      "id": "t16",
+      "n": 16,
+      "nome": "Stem preto",
+      "categoria": "stems",
+      "marca": null,
+      "descricao": "O corpo do narguilé: liga o rosh ao vaso e tem a saída da mangueira. Preto, com anéis no alto.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "stem-preto"
+      ]
+    },
+    {
+      "id": "t17",
+      "n": 17,
+      "nome": "Stem prata fosco",
+      "categoria": "stems",
+      "marca": null,
+      "descricao": "O corpo do narguilé: liga o rosh ao vaso e tem a saída da mangueira. Prata fosco.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "stem-prata"
+      ]
+    },
+    {
+      "id": "t18",
+      "n": 18,
+      "nome": "Stem cromado de duas saídas",
+      "categoria": "stems",
+      "marca": null,
+      "descricao": "O corpo do narguilé, cromado, com duas saídas de mangueira.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "stem-cromado"
+      ]
+    },
+    {
+      "id": "t19",
+      "n": 19,
+      "nome": "Mangueira de silicone",
+      "categoria": "mangueiras",
+      "marca": null,
+      "descricao": "Mangueira de silicone, para usar com a piteira que você escolher. Seis cores.",
+      "preco": null,
+      "estoque": true,
+      "destaque": true,
+      "fotos": [
+        "mangueira-silicone"
+      ],
+      "variacoes": [
+        { "nome": "Azul-claro", "cor": "#8DBEE6", "foto": "mangueira-silicone-4" },
+        { "nome": "Lilás", "cor": "#A68BD0", "foto": "mangueira-silicone" },
+        { "nome": "Dourada", "cor": "#C9A15E", "foto": "mangueira-silicone" },
+        { "nome": "Branca", "cor": "#EEEEEE", "foto": "mangueira-silicone-2" },
+        { "nome": "Preta", "cor": "#1E1E1E", "foto": "mangueira-silicone-3" },
+        { "nome": "Rosa", "cor": "#E8A5BE", "foto": "mangueira-silicone-3" }
+      ]
+    },
+    {
+      "id": "t20",
+      "n": 20,
+      "nome": "Mangueira lavável com piteira",
+      "categoria": "mangueiras",
+      "marca": null,
+      "descricao": "Mangueira lavável que já vem com a piteira de alumínio, na embalagem. Escolha a combinação.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "mangueira-lavavel-preta-cobre"
+      ],
+      "variacoes": [
+        { "nome": "Preta com piteira cobre", "cor": "#1A1A1A", "cor2": "#B8734A", "foto": "mangueira-lavavel-preta-cobre" },
+        { "nome": "Preta com piteira verde", "cor": "#1A1A1A", "cor2": "#2E9A5A", "foto": "mangueira-lavavel-preta-verde" },
+        { "nome": "Preta com piteira rosa", "cor": "#1A1A1A", "cor2": "#E58DB4", "foto": "mangueira-lavavel-preta-rosa" },
+        { "nome": "Roxa com piteira verde", "cor": "#9B3FC8", "cor2": "#2E9A5A", "foto": "mangueira-lavavel-roxa-verde" }
+      ]
+    },
+    {
+      "id": "t21",
+      "n": 21,
+      "nome": "Piteira de alumínio",
+      "categoria": "piteiras",
+      "marca": null,
+      "descricao": "A ponta da mangueira, onde você segura. Encaixa na mangueira de silicone. Nove cores.",
+      "preco": null,
+      "estoque": true,
+      "destaque": true,
+      "fotos": [
+        "piteiras-cores"
+      ],
+      "variacoes": [
+        { "nome": "Dourada", "cor": "#D4A93C", "foto": "piteira-dourada" },
+        { "nome": "Prata", "cor": "#C9CDD2", "foto": "piteira-prata" },
+        { "nome": "Vermelha", "cor": "#C8102E", "foto": "piteira-vermelha" },
+        { "nome": "Pink", "cor": "#E0157A", "foto": "piteira-pink" },
+        { "nome": "Rosa", "cor": "#E58DB4", "foto": "piteira-rosa" },
+        { "nome": "Rosa-claro", "cor": "#E9B8C8", "foto": "piteira-rosa-claro" },
+        { "nome": "Azul", "cor": "#2F86C8", "foto": "piteira-azul" },
+        { "nome": "Cobre", "cor": "#9C5A2E", "foto": "piteira-cobre" },
+        { "nome": "Verde", "cor": "#1F8A4C", "foto": "piteira-verde" }
+      ]
+    },
+    {
+      "id": "t22",
+      "n": 22,
+      "nome": "Piteira Yahya",
+      "categoria": "piteiras",
+      "marca": "Yahya",
+      "descricao": "Piteira com pegada texturizada no meio e a marca Yahya gravada. Preta, azul ou vermelha.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "piteira-yahya-preta"
+      ],
+      "variacoes": [
+        { "nome": "Preta", "cor": "#222222", "foto": "piteira-yahya-preta" },
+        { "nome": "Azul", "cor": "#1F4FC0", "foto": "piteira-yahya-azul" },
+        { "nome": "Vermelha", "cor": "#C8102E", "foto": "piteira-yahya-vermelha" }
+      ]
+    },
+    {
+      "id": "t23",
+      "n": 23,
+      "nome": "Pegador ondulado",
+      "categoria": "pegadores",
+      "marca": null,
+      "descricao": "Pegador para mexer no carvão, com o corpo ondulado. Tem várias cores na loja: diga a sua na observação do pedido.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "pegador-ondulado"
+      ]
+    },
+    {
+      "id": "t24",
+      "n": 24,
+      "nome": "Pegador reto",
+      "categoria": "pegadores",
+      "marca": null,
+      "descricao": "Pegador para mexer no carvão, com a marca gravada. Rosa ou preto.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "pegador-aluminio"
+      ],
+      "variacoes": [
+        { "nome": "Rosa", "cor": "#E7A9B5", "foto": "pegador-aluminio" },
+        { "nome": "Preto", "cor": "#1E1E1E", "foto": "pegador-aluminio" }
+      ]
+    },
+    {
+      "id": "t25",
+      "n": 25,
+      "nome": "Pegador preto com argola",
+      "categoria": "pegadores",
+      "marca": null,
+      "descricao": "Pegador preto, comprido, com argola na ponta.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "pegador-preto"
+      ]
+    },
+    {
+      "id": "t26",
+      "n": 26,
+      "nome": "Papel-alumínio Smyrna Mon Amour",
+      "categoria": "aluminio",
+      "marca": "Smyrna",
+      "descricao": "Caixa com 50 folhas de 15 x 15 cm, 40 micras (dados da caixa). Já vem cortado: é só furar e usar.",
+      "preco": null,
+      "estoque": true,
+      "destaque": true,
+      "fotos": [
+        "aluminio-smyrna"
+      ]
+    },
+    {
+      "id": "t27",
+      "n": 27,
+      "nome": "Papel-alumínio Kavalera",
+      "categoria": "aluminio",
+      "marca": "Kavalera",
+      "descricao": "Papel-alumínio para narguilé da Kavalera.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "aluminio-kavalera"
+      ]
+    },
+    {
+      "id": "t28",
+      "n": 28,
+      "nome": "Carvão para narguilé",
+      "categoria": "carvao",
+      "marca": null,
+      "descricao": "Carvão para a reposição da semana. [marca, tipo e quantidade da caixa]",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [],
+      "desenho": "carvao"
+    },
+    {
+      "id": "t29",
+      "n": 29,
+      "nome": "Furador de papel-alumínio",
+      "categoria": "pecas",
+      "marca": null,
+      "descricao": "Agulha com cabo para furar o papel-alumínio. Cabo amarelo, rosa ou verde.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "furador"
+      ],
+      "variacoes": [
+        { "nome": "Amarelo", "cor": "#F2E14C", "foto": "furador" },
+        { "nome": "Rosa", "cor": "#E8336F", "foto": "furador" },
+        { "nome": "Verde", "cor": "#3CC44A", "foto": "furador" }
+      ]
+    },
+    {
+      "id": "t30",
+      "n": 30,
+      "nome": "Escovas de limpeza",
+      "categoria": "pecas",
+      "marca": null,
+      "descricao": "Escovas compridas para limpar o stem e a mangueira por dentro. [quantas vêm]",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "escovas"
+      ]
+    },
+    {
+      "id": "t31",
+      "n": 31,
+      "nome": "Borracha do vaso",
+      "categoria": "pecas",
+      "marca": null,
+      "descricao": "Borracha de vedação que encaixa o stem no vaso.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "borracha-vaso"
+      ]
+    },
+    {
+      "id": "t32",
+      "n": 32,
+      "nome": "Borracha do rosh",
+      "categoria": "pecas",
+      "marca": null,
+      "descricao": "Borracha de vedação do encaixe do rosh no stem.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [
+        "borracha-rosh"
+      ]
+    },
+    {
+      "id": "k01",
+      "n": 33,
+      "nome": "Kit Reposição",
+      "categoria": "kits",
+      "marca": null,
+      "descricao": "O que acaba toda semana, num pedido só: papel-alumínio, carvão e um furador.",
+      "preco": null,
+      "estoque": true,
+      "destaque": true,
+      "fotos": [],
+      "kit": [
+        "t26",
+        "t28",
+        "t29"
+      ]
+    },
+    {
+      "id": "k02",
+      "n": 34,
+      "nome": "Kit Mangueira Nova",
+      "categoria": "kits",
+      "marca": null,
+      "descricao": "Mangueira de silicone e piteira de alumínio. As cores você combina na conversa.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [],
+      "kit": [
+        "t19",
+        "t21"
+      ]
+    },
+    {
+      "id": "k03",
+      "n": 35,
+      "nome": "Kit Topo",
+      "categoria": "kits",
+      "marca": null,
+      "descricao": "Prato Anubis, abafador e pegador, na mesma cor quando der.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [],
+      "kit": [
+        "t01",
+        "t05",
+        "t24"
+      ]
+    },
+    {
+      "id": "k04",
+      "n": 36,
+      "nome": "Kit Limpeza",
+      "categoria": "kits",
+      "marca": null,
+      "descricao": "Escovas, borracha do vaso e borracha do rosh: a manutenção do narguilé num pedido só.",
+      "preco": null,
+      "estoque": true,
+      "destaque": false,
+      "fotos": [],
+      "kit": [
+        "t30",
+        "t31",
+        "t32"
+      ]
+    }
+  ]
+}

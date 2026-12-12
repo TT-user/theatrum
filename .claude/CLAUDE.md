@@ -1296,6 +1296,41 @@ Carregado em todas as páginas do site principal (as mesmas do UET). Desde
   do hero), OG em `og-image-v1.jpg` (HTML em `interno/clientes/joaoemaria/og/`). Fontes e
   pendências em `interno/clientes/joaoemaria/README.md`, fora do git.
 
+- `/tabatere/` — **loja do próprio Matheus**, a Tabaterê Tabacaria (acessórios de narguilé com pedido
+  pelo WhatsApp e entrega no mesmo dia em Teresópolis), desde 12/12/2026, a partir do briefing em
+  `interno/clientes/tabatere/BRIEFING.md` e de 131 fotos da loja, no estilo da loja da Dalitha
+  (`interno/clientes/dalitha/loja/`: topo com a sacola, hero com busca e faixa de categorias, vitrine
+  numerada, kits, como funciona, rodapé com o QR do Instagram). Destino final: `tabatere.com.br`; aqui é
+  a prévia (noindex, faixa, sem UET), e o passo a passo da mudança está no README de lá. **Fora da
+  `/projetos/` de propósito**: é negócio do Matheus, não trabalho para cliente. **Regras legais do
+  briefing, não negociáveis:** nada de essência, fumo ou produto com tabaco (Anvisa RDC 840/2023, Lei
+  9.294/96) nem vape, pod ou refil (RDC 855/2024), nada de fumaça ou pessoa fumando; portão 18+ na
+  entrada (`localStorage` `tb-18`), aviso no rodapé e caixa obrigatória de 18+ no pedido; rodapé com
+  nome empresarial, CNPJ, endereço físico e área de atendimento (Decreto 7.962/2013, que pede o
+  endereço; no MEI pode ser o do cadastro, e até o Matheus definir fica em amarelo, `endereco` no
+  `config.js`); sem loja aberta ao público e sem endereço no schema (atende só por entrega). A foto da mangueira na embalagem Zomo (marca de essência) ficou de fora por isso.
+  **Identidade:** logo "tabaterê" em Young Serif em contorno, com o acento do ê desenhado como a serra
+  de Teresópolis (o Dedo de Deus é o pico fino) em brasa; o ê sozinho é o símbolo e o favicon. Noite
+  `#0E1513` (verde quase preto), brasa `#F26B2F` (ação; em texto sobre o creme, `#A63D14`), ouro
+  `#E2B45C`, creme `#F3EBDD`; Young Serif e Figtree servidas daqui. Cortes entre seções em forma de
+  serra (máscara SVG no `.corte`), hero com ilustração própria (janela em arco com a serra à noite e uma
+  prateleira de acessórios). Logo, símbolo e QR saem de `interno/clientes/tabatere/marca/sprite.cjs`,
+  que grava entre `<!--sprite-->` no `index.html` e o `favicon.svg`. **Tudo vem de dados:** produtos,
+  cores (cada cor com a foto da própria peça), kits, estoque e destaque em `data/produtos.json` (`_leia`
+  no topo), bairros e taxas em `data/entrega.json`, WhatsApp, horário, CNPJ e cartão na entrega em
+  `js/config.js`. `previa: true` mostra produto sem preço com o amarelo; `false` esconde (regra do
+  briefing), e o que estiver `null` no config some (cartão na entrega só aparece com `true`). O que
+  falta confirmar de cada peça fica em `interno/clientes/tabatere/confirmar.md`, não no JSON, que é
+  público. Fotos: `interno/clientes/tabatere/fotos.mjs` recorta em 4:3 (160, 480 e 720 px, WebP,
+  sem metadados; foto em pé entra inteira com os lados desfocados). A sacola monta o pedido mastigado com
+  número curto (#T1234) e abre o `wa.me` direto (sem modal, padrão de cliente); sem número no config,
+  abre o WhatsApp para escolher o contato. Os kits são sugestão montada com as peças das fotos, marcados
+  em amarelo. `?still=1` tira o portão e o movimento. Mesmo padrão: `.htaccess` e meta com noindex,
+  `js/protecao.js`, crédito "Site feito pela Theatrum" só no rodapé (`utm_campaign=tabatere`; sem marca
+  d'água flutuante, porque o canto é do WhatsApp), OG em `og-image-v1.jpg` (HTML em
+  `interno/clientes/tabatere/og/`). Fontes de cada dado e pendências em
+  `interno/clientes/tabatere/README.md`, fora do git.
+
 - **Página "Fale conosco" (`contato/`), na O2, na Zini, na RAR e na Mega, desde 21/10/2026:** canal oficial de
   elogio, sugestão, reclamação, dúvida e contato comercial, no menu e no rodapé delas. Canais
   (WhatsApp, telefone, e-mail, recepção) e horário de atendimento; formulário com tipo, quem fala,
@@ -1561,7 +1596,7 @@ quando não houver mais nada apontando para lá.
 ### Microsoft Ads (UET) e consentimento
 
 Só no site principal: home, `/portfolio/`, `/us/`, `/moveis-planejados/`,
-`/privacidade/`, `/site-que-vende/` e blog. **Nunca** nas prévias de cliente (em `/projetos/<tipo>-<cidade>/` e `/acervo/<pasta>/`, e as novas na raiz), na lista `/projetos/`, nos `*/demos/` nem em `/conta-frases/`.
+`/privacidade/`, `/site-que-vende/` e blog. **Nunca** nas prévias de cliente (em `/projetos/<tipo>-<cidade>/` e `/acervo/<pasta>/`, e as novas na raiz), na lista `/projetos/`, nos `*/demos/`, em `/tabatere/` nem em `/conta-frases/`.
 
 - No `<head>`: `consent default` com `ad_storage` negado, `update` para quem
   já aceitou (`localStorage` `theatrum-cookies` = `aceito`) e o snippet

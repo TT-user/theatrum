@@ -1,0 +1,12 @@
+{
+  "name": "Tabaterê Tabacaria",
+  "short_name": "Tabaterê",
+  "description": "Acessórios de narguilé com entrega em Teresópolis.",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E1513",
+  "theme_color": "#0E1513",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

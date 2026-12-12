@@ -27,6 +27,11 @@ portfólio: Beatriz Lemos e Lara Mendonça, em `/nutricao/demos/`.
 aqui só porque `interno/clientes/` fica fora do git deste site, que é público;
 abra o editor na pasta dela para trabalhar nela.
 
+`tabatere` (loja do próprio Matheus: tabacaria delivery em Teresópolis, desde
+12/12/2026): o site mora em `/tabatere/`, na raiz deste repositório; aqui ficam
+o briefing, o README com a fonte de cada dado e as pendências e os scripts de
+fotos, marca e imagem de prévia.
+
 ## Fora desta pasta, de propósito
 
 - `MazyOS/` e `Produto Digital/`: repositórios git próprios, ignorados aqui.

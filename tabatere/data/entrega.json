@@ -1,0 +1,23 @@
+{
+  "_leia": [
+    "Bairros atendidos e taxa de entrega. taxa em reais, com ponto (8.5). null = 'a combinar' no pedido e amarelo [taxa] na prévia.",
+    "combinar: true para a opção 'Outro bairro', que sempre vai como 'a combinar'.",
+    "prazo: o texto que aparece no site, ex.: 'em até 1 hora'. null = amarelo na prévia.",
+    "gratisAcima: valor do pedido a partir do qual a entrega sai sem taxa (ex.: 100). null = não tem."
+  ],
+  "prazo": null,
+  "gratisAcima": null,
+  "bairros": [
+    { "nome": "Várzea", "taxa": null },
+    { "nome": "Alto", "taxa": null },
+    { "nome": "Agriões", "taxa": null },
+    { "nome": "Tijuca", "taxa": null },
+    { "nome": "Bom Retiro", "taxa": null },
+    { "nome": "Barra do Imbuí", "taxa": null },
+    { "nome": "Taumaturgo", "taxa": null },
+    { "nome": "São Pedro", "taxa": null },
+    { "nome": "Prata", "taxa": null },
+    { "nome": "Granja Guarani", "taxa": null },
+    { "nome": "Outro bairro (combinar)", "taxa": null, "combinar": true }
+  ]
+}
