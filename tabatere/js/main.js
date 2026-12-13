@@ -10,7 +10,7 @@
   var html = document.documentElement;
   var STILL = html.classList.contains('still');
   var MOVE = !STILL && matchMedia('(prefers-reduced-motion: no-preference)').matches;
-  var V = '5';
+  var V = '6';
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
