@@ -227,6 +227,8 @@ svg { flex: none; }
 .cc__rot { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1; padding: 12px 14px; border-radius: 12px; background: rgba(20, 20, 20, .5); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
 .cc__rot b { display: block; font-size: 20px; font-weight: 900; line-height: 1.1; }
 .cc__rot span { display: block; font-size: 13px; color: #D4D4D4; margin-top: 2px; }
+.cc__ia { position: absolute; top: 10px; left: 10px; z-index: 1; background: rgba(20, 20, 20, .7); color: #D4D4D4; font-size: 11px; font-weight: 700; letter-spacing: .04em; border-radius: 6px; padding: 2px 8px; }
+@media (max-width: 999px) { .cc__rot { padding: 9px 12px; left: 8px; right: 8px; bottom: 8px; } .cc__rot b { font-size: 17px; } .cc__rot span { display: none; } }
 .cc__n { position: absolute; top: 10px; right: 10px; z-index: 1; background: var(--brasa); color: var(--tinta); font-size: 12px; font-weight: 800; border-radius: 6px; padding: 2px 8px; }
 
 /* cartão de produto */

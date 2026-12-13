@@ -77,7 +77,8 @@
         "pratos"
       ],
       "capa": "prato-velvet-vermelho",
-      "arte": null
+      "arte": "pratos",
+      "arteV": "c153630d"
     },
     {
       "id": "rosh",
@@ -88,7 +89,8 @@
         "abafadores"
       ],
       "capa": "rosh-dourado-preto",
-      "arte": null
+      "arte": "rosh",
+      "arteV": "95f34a6b"
     },
     {
       "id": "stems",
@@ -98,7 +100,8 @@
         "stems"
       ],
       "capa": "stem-azul",
-      "arte": null
+      "arte": "stems",
+      "arteV": "44a1f1ba"
     },
     {
       "id": "mangueiras",
@@ -109,7 +112,8 @@
         "piteiras"
       ],
       "capa": "mangueira-silicone",
-      "arte": null
+      "arte": "mangueiras",
+      "arteV": "8b80f6e4"
     },
     {
       "id": "reposicao",
@@ -121,7 +125,8 @@
         "pegadores"
       ],
       "capa": "aluminio-smyrna",
-      "arte": null
+      "arte": "reposicao",
+      "arteV": "0f5c88ef"
     },
     {
       "id": "pecas",
@@ -131,7 +136,8 @@
         "pecas"
       ],
       "capa": "furador",
-      "arte": null
+      "arte": "pecas",
+      "arteV": "86b7ea25"
     }
   ],
   "produtos": [

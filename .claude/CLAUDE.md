@@ -1331,10 +1331,19 @@ Carregado em todas as páginas do site principal (as mesmas do UET). Desde
   `data/entrega.json`; WhatsApp, horário, CNPJ, endereço e cartão na entrega em `js/config.js`.
   `previa: true` mostra produto sem preço com o amarelo; `false` esconde (regra do briefing), e o que
   estiver `null` no config some (cartão na entrega só aparece com `true`). O que falta confirmar de
-  cada peça fica em `interno/clientes/tabatere/confirmar.md`, não no JSON, que é público. **Arte do
-  Gemini (pendente):** os cartões de categoria podem ganhar ilustração; prompts e regras (sem fumaça,
-  pessoa, tabaco, texto ou marca) em `interno/clientes/tabatere/gemini/PROMPTS.md`, e o `aplicar.mjs`
-  de lá converte o que for salvo na pasta para `img/arte/<grupo>-{480,720}.webp` e liga o `arte`.
+  cada peça fica em `interno/clientes/tabatere/confirmar.md`, não no JSON, que é público. **Arte dos
+  cartões "Escolha pela peça"** (13/12/2026): as seis são ilustrações geradas por IA no AI Horde
+  (Z-Image-Turbo, anônimo, pelo `interno/clientes/tabatere/gemini/horde.mjs`), porque o Gemini não
+  estava acessível; cada cartão com arte leva o selo "ilustração" (`aria-hidden`, a imagem tem
+  `alt=""`). Regras (sem fumaça, pessoa, tabaco, texto ou marca) em
+  `interno/clientes/tabatere/gemini/PROMPTS.md`; a de "Peças e limpeza" tinha um fiapo parecido com
+  fumaça, apagado à mão. Para trocar (pelo Gemini, por exemplo), salve `gemini/<grupo>.png` e rode o
+  `aplicar.mjs` de lá: ele estende o chão da imagem antes do recorte 4:5 (38% em rosh e reposição, 32%
+  em peças, 20% nas outras, no `CHAO` do script), para o objeto apoiado no chão ficar acima do rótulo
+  também no celular (abaixo de 1000 px o rótulo perde a descrição e afina), grava
+  `img/arte/<grupo>-{480,720}.webp` e liga `arte` e `arteV` no JSON. O `arteV` é uma marca do
+  conteúdo que vai no endereço (`?v=`): trocou a arte, troca o endereço, e o cache de 30 dias não
+  segura a antiga. As candidatas descartadas ficam em `gemini/candidatas/`, fora do git.
   Fotos: `interno/clientes/tabatere/fotos.mjs` recorta em 4:3 (160, 480 e 720 px, WebP, sem
   metadados; foto em pé entra inteira com os lados desfocados). A sacola monta o pedido mastigado com
   número curto (#T1234) e abre o `wa.me` direto (sem modal, padrão de cliente); sem número no config,

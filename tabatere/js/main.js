@@ -10,7 +10,7 @@
   var html = document.documentElement;
   var STILL = html.classList.contains('still');
   var MOVE = !STILL && matchMedia('(prefers-reduced-motion: no-preference)').matches;
-  var V = '4';
+  var V = '5';
 
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -140,9 +140,10 @@
     $('#rodape-cats').insertAdjacentHTML('beforeend', links);
     $('#cats-cards').innerHTML = gs.map(function (g) {
       var f = g.arte ? 'img/arte/' + esc(g.arte) : null;
-      var fig = f ? '<img src="' + f + '-480.webp" srcset="' + f + '-480.webp 480w, ' + f + '-720.webp 720w" sizes="(min-width: 1000px) 300px, 60vw" width="480" height="600" alt=""' + (STILL ? '' : ' loading="lazy"') + '>'
+      var q = g.arteV ? '?v=' + esc(g.arteV) : ''; // marca do conteúdo: trocou a arte, troca o endereço (cache de 30 dias)
+      var fig = f ? '<img src="' + f + '-480.webp' + q + '" srcset="' + f + '-480.webp' + q + ' 480w, ' + f + '-720.webp' + q + ' 720w" sizes="(min-width: 1000px) 300px, (min-width: 640px) 31vw, 62vw" width="480" height="600" alt=""' + (STILL ? '' : ' loading="lazy"') + '>'
         : img(g.capa, '', '(min-width: 1000px) 300px, (min-width: 640px) 31vw, 62vw');
-      return '<a class="cc" href="#p-' + esc(g.id) + '">' + fig + '<span class="cc__n" aria-label="' + doGrupo(g).length + ' produtos">' + doGrupo(g).length + '</span>' +
+      return '<a class="cc" href="#p-' + esc(g.id) + '">' + fig + (f ? '<span class="cc__ia" aria-hidden="true">ilustração</span>' : '') + '<span class="cc__n" aria-label="' + doGrupo(g).length + ' produtos">' + doGrupo(g).length + '</span>' +
         '<span class="cc__rot"><b>' + esc(g.nome) + '</b>' + (g.desc ? '<span>' + esc(g.desc) + '</span>' : '') + '</span></a>';
     }).join('');
   }
