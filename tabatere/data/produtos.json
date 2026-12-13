@@ -2,6 +2,7 @@
   "_leia": [
     "Vitrine da Tabaterê. Tudo o que a loja mostra sai daqui: mude preço, estoque e destaque neste arquivo.",
     "n: número do produto na loja (o cliente pode pedir 'o #12'). Nunca reaproveite um número: produto que sai fica com estoque false ou é apagado, e o número dele não volta.",
+    "vitrine: as prateleiras da página, na ordem. cats = categorias que entram; capa = foto do cartão 'Escolha pela peça'; arte = imagem própria do cartão em img/arte/<arte>-480.webp e -720.webp, gerada pelo interno/clientes/tabatere/gemini/aplicar.mjs (quando tiver, vale no lugar da capa).",
     "preco: em reais, com ponto (45.9). null = sem preço: na prévia (previa: true no js/config.js) aparece o amarelo [preço]; no site oficial o produto some da vitrine.",
     "estoque: true ou false. false mostra 'Esgotado' e não deixa pôr na sacola.",
     "destaque: true vem primeiro na vitrine e ganha o selo.",
@@ -65,6 +66,72 @@
       "id": "kits",
       "nome": "Kits",
       "desc": "Combinações prontas"
+    }
+  ],
+  "vitrine": [
+    {
+      "id": "pratos",
+      "nome": "Pratos",
+      "desc": "17 cores no Anubis",
+      "cats": [
+        "pratos"
+      ],
+      "capa": "prato-velvet-vermelho",
+      "arte": null
+    },
+    {
+      "id": "rosh",
+      "nome": "Rosh e abafadores",
+      "desc": "Cerâmica e alumínio",
+      "cats": [
+        "rosh",
+        "abafadores"
+      ],
+      "capa": "rosh-dourado-preto",
+      "arte": null
+    },
+    {
+      "id": "stems",
+      "nome": "Stems",
+      "desc": "O corpo do narguilé",
+      "cats": [
+        "stems"
+      ],
+      "capa": "stem-azul",
+      "arte": null
+    },
+    {
+      "id": "mangueiras",
+      "nome": "Mangueiras e piteiras",
+      "desc": "Silicone e alumínio",
+      "cats": [
+        "mangueiras",
+        "piteiras"
+      ],
+      "capa": "mangueira-silicone",
+      "arte": null
+    },
+    {
+      "id": "reposicao",
+      "nome": "Reposição",
+      "desc": "Papel-alumínio, carvão e pegador",
+      "cats": [
+        "aluminio",
+        "carvao",
+        "pegadores"
+      ],
+      "capa": "aluminio-smyrna",
+      "arte": null
+    },
+    {
+      "id": "pecas",
+      "nome": "Peças e limpeza",
+      "desc": "Borrachas, escovas e furador",
+      "cats": [
+        "pecas"
+      ],
+      "capa": "furador",
+      "arte": null
     }
   ],
   "produtos": [

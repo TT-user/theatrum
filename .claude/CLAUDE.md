@@ -1298,36 +1298,50 @@ Carregado em todas as páginas do site principal (as mesmas do UET). Desde
 
 - `/tabatere/` — **loja do próprio Matheus**, a Tabaterê Tabacaria (acessórios de narguilé com pedido
   pelo WhatsApp e entrega no mesmo dia em Teresópolis), desde 12/12/2026, a partir do briefing em
-  `interno/clientes/tabatere/BRIEFING.md` e de 131 fotos da loja, no estilo da loja da Dalitha
-  (`interno/clientes/dalitha/loja/`: topo com a sacola, hero com busca e faixa de categorias, vitrine
-  numerada, kits, como funciona, rodapé com o QR do Instagram). Destino final: `tabatere.com.br`; aqui é
-  a prévia (noindex, faixa, sem UET), e o passo a passo da mudança está no README de lá. **Fora da
-  `/projetos/` de propósito**: é negócio do Matheus, não trabalho para cliente. **Regras legais do
+  `interno/clientes/tabatere/BRIEFING.md` e de 131 fotos da loja. Destino final: `tabatere.com.br`;
+  aqui é a prévia (noindex, faixa, sem UET), e o passo a passo da mudança está no README de lá. **Fora
+  da `/projetos/` de propósito**: é negócio do Matheus, não trabalho para cliente. **Regras legais do
   briefing, não negociáveis:** nada de essência, fumo ou produto com tabaco (Anvisa RDC 840/2023, Lei
   9.294/96) nem vape, pod ou refil (RDC 855/2024), nada de fumaça ou pessoa fumando; portão 18+ na
   entrada (`localStorage` `tb-18`), aviso no rodapé e caixa obrigatória de 18+ no pedido; rodapé com
   nome empresarial, CNPJ, endereço físico e área de atendimento (Decreto 7.962/2013, que pede o
   endereço; no MEI pode ser o do cadastro, e até o Matheus definir fica em amarelo, `endereco` no
-  `config.js`); sem loja aberta ao público e sem endereço no schema (atende só por entrega). A foto da mangueira na embalagem Zomo (marca de essência) ficou de fora por isso.
-  **Identidade:** logo "tabaterê" em Young Serif em contorno, com o acento do ê desenhado como a serra
-  de Teresópolis (o Dedo de Deus é o pico fino) em brasa; o ê sozinho é o símbolo e o favicon. Noite
-  `#0E1513` (verde quase preto), brasa `#F26B2F` (ação; em texto sobre o creme, `#A63D14`), ouro
-  `#E2B45C`, creme `#F3EBDD`; Young Serif e Figtree servidas daqui. Cortes entre seções em forma de
-  serra (máscara SVG no `.corte`), hero com ilustração própria (janela em arco com a serra à noite e uma
-  prateleira de acessórios). Logo, símbolo e QR saem de `interno/clientes/tabatere/marca/sprite.cjs`,
-  que grava entre `<!--sprite-->` no `index.html` e o `favicon.svg`. **Tudo vem de dados:** produtos,
-  cores (cada cor com a foto da própria peça), kits, estoque e destaque em `data/produtos.json` (`_leia`
-  no topo), bairros e taxas em `data/entrega.json`, WhatsApp, horário, CNPJ e cartão na entrega em
-  `js/config.js`. `previa: true` mostra produto sem preço com o amarelo; `false` esconde (regra do
-  briefing), e o que estiver `null` no config some (cartão na entrega só aparece com `true`). O que
-  falta confirmar de cada peça fica em `interno/clientes/tabatere/confirmar.md`, não no JSON, que é
-  público. Fotos: `interno/clientes/tabatere/fotos.mjs` recorta em 4:3 (160, 480 e 720 px, WebP,
-  sem metadados; foto em pé entra inteira com os lados desfocados). A sacola monta o pedido mastigado com
+  `config.js`); sem loja aberta ao público e sem endereço no schema (atende só por entrega). A foto da
+  mangueira na embalagem Zomo (marca de essência) ficou de fora por isso. A entrega no mesmo dia sempre
+  sai com "no horário de atendimento" (oferta publicada vincula, CDC art. 30). **Estilo (refeito em
+  12/12/2026, a pedido) no molde de uma loja online de tabacaria que o Matheus mandou** (o nome fica no
+  README interno), só a estrutura: preto e grafite, faixa de avisos que corre no celular, topo com busca
+  grande, menu de categorias (gaveta à esquerda no celular), carrossel de três banners, o h1 numa faixa
+  logo abaixo dele (fora do carrossel, porque slide escondido sai da árvore de acessibilidade), letreiro
+  que corre só à vista, cartões "Escolha pela peça", prateleiras que rolam de lado (a primeira,
+  "Destaques", é o `destaque` do JSON, não dado de venda; o cartão tem foto, nome, resumo, cores, preço,
+  botão verde de sacola e, a partir de 1000 px, a quantidade), faixa dividida dos kits, "Sobre" em
+  branco e faixa de lista em brasa. O carrossel para com o mouse, com o foco, com folha ou gaveta aberta
+  e com a aba escondida, e tem botão de pausa; sem movimento e em `?still=1`, não gira. **Os banners são
+  HTML fixo** com as fotos da loja (o 2º abre o Prato Anubis #1, o 3º é o Kit Reposição): mudou um
+  desses produtos, mude o banner; sem o produto visível, o banner sai sozinho. A cor de destaque
+  continua a brasa `#F26B2F`, o verde dos botões de compra é `#15803D` (texto branco a 5:1) e a fonte é
+  só a Figtree em peso forte. **Marca:** logo "tabaterê" em Young Serif em contorno, com o acento do ê
+  desenhado como a serra de Teresópolis (o Dedo de Deus é o pico fino); o ê sozinho é o símbolo e o
+  favicon; logo, símbolo e QR do Instagram saem de `interno/clientes/tabatere/marca/sprite.cjs`, que
+  grava entre `<!--sprite-->` no `index.html` e o `favicon.svg`. **Tudo o mais vem de dados:**
+  produtos, cores (cada cor com a foto da própria peça), kits, estoque e destaque em
+  `data/produtos.json` (`_leia` no topo), e as prateleiras na ordem do campo `vitrine` de lá (grupos
+  de categorias, com a foto do cartão em `capa` e a arte opcional em `arte`); bairros e taxas em
+  `data/entrega.json`; WhatsApp, horário, CNPJ, endereço e cartão na entrega em `js/config.js`.
+  `previa: true` mostra produto sem preço com o amarelo; `false` esconde (regra do briefing), e o que
+  estiver `null` no config some (cartão na entrega só aparece com `true`). O que falta confirmar de
+  cada peça fica em `interno/clientes/tabatere/confirmar.md`, não no JSON, que é público. **Arte do
+  Gemini (pendente):** os cartões de categoria podem ganhar ilustração; prompts e regras (sem fumaça,
+  pessoa, tabaco, texto ou marca) em `interno/clientes/tabatere/gemini/PROMPTS.md`, e o `aplicar.mjs`
+  de lá converte o que for salvo na pasta para `img/arte/<grupo>-{480,720}.webp` e liga o `arte`.
+  Fotos: `interno/clientes/tabatere/fotos.mjs` recorta em 4:3 (160, 480 e 720 px, WebP, sem
+  metadados; foto em pé entra inteira com os lados desfocados). A sacola monta o pedido mastigado com
   número curto (#T1234) e abre o `wa.me` direto (sem modal, padrão de cliente); sem número no config,
-  abre o WhatsApp para escolher o contato. Os kits são sugestão montada com as peças das fotos, marcados
-  em amarelo. `?still=1` tira o portão e o movimento. Mesmo padrão: `.htaccess` e meta com noindex,
-  `js/protecao.js`, crédito "Site feito pela Theatrum" só no rodapé (`utm_campaign=tabatere`; sem marca
-  d'água flutuante, porque o canto é do WhatsApp), OG em `og-image-v1.jpg` (HTML em
+  abre o WhatsApp para escolher o contato. Os kits são sugestão montada com as peças das fotos,
+  marcados em amarelo. `?still=1` tira o portão e o movimento. Mesmo padrão: `.htaccess` e meta com
+  noindex, `js/protecao.js`, crédito "Site feito pela Theatrum" só no rodapé (`utm_campaign=tabatere`;
+  sem marca d'água flutuante, porque o canto é do WhatsApp), OG em `og-image-v2.jpg` (HTML em
   `interno/clientes/tabatere/og/`). Fontes de cada dado e pendências em
   `interno/clientes/tabatere/README.md`, fora do git.
 
