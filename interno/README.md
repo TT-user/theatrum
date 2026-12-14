@@ -28,9 +28,10 @@ aqui só porque `interno/clientes/` fica fora do git deste site, que é público
 abra o editor na pasta dela para trabalhar nela.
 
 `tabatere` (loja do próprio Matheus: tabacaria delivery em Teresópolis, desde
-12/12/2026): o site mora em `/tabatere/`, na raiz deste repositório; aqui ficam
-o briefing, o README com a fonte de cada dado e as pendências e os scripts de
-fotos, marca e imagem de prévia.
+12/12/2026) é aplicação própria desde 13/12/2026, com git próprio
+(`github.com/TT-user/tabatere`, site em `loja/`, publicado pela Vercel) e o
+`CLAUDE.md` de lá, como a `dalitha`; abra o editor na pasta dela para trabalhar
+nela. A cópia em `/tabatere/`, na raiz deste repositório, é a prévia congelada.
 
 ## Fora desta pasta, de propósito
 

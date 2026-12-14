@@ -1298,8 +1298,13 @@ Carregado em todas as páginas do site principal (as mesmas do UET). Desde
 
 - `/tabatere/` — **loja do próprio Matheus**, a Tabaterê Tabacaria (acessórios de narguilé com pedido
   pelo WhatsApp e entrega no mesmo dia em Teresópolis), desde 12/12/2026, a partir do briefing em
-  `interno/clientes/tabatere/BRIEFING.md` e de 131 fotos da loja. Destino final: `tabatere.com.br`;
-  aqui é a prévia (noindex, faixa, sem UET), e o passo a passo da mudança está no README de lá. **Fora
+  `interno/clientes/tabatere/BRIEFING.md` e de 131 fotos da loja. **Desde 13/12/2026 a fonte é um
+  repositório próprio**, como a Dalitha: `interno/clientes/tabatere/` (`github.com/TT-user/tabatere`),
+  com o site em `loja/`, publicado pela Vercel (Root Directory `loja`, `vercel.json` no lugar do
+  `.htaccess`) e destino final `tabatere.com.br`. **A cópia daqui é a prévia congelada no commit
+  017c1af e não acompanha:** mudança na loja se faz lá. Quando a Vercel estiver no ar, esta pasta deve
+  virar só um `.htaccess` mandando para o endereço novo (com o OK do Matheus). Os caminhos de script
+  citados abaixo eram os de antes da mudança; os de hoje estão no `CLAUDE.md` e no README de lá. **Fora
   da `/projetos/` de propósito**: é negócio do Matheus, não trabalho para cliente. **Regras legais do
   briefing, não negociáveis:** nada de essência, fumo ou produto com tabaco (Anvisa RDC 840/2023, Lei
   9.294/96) nem vape, pod ou refil (RDC 855/2024), nada de fumaça ou pessoa fumando; portão 18+ na
